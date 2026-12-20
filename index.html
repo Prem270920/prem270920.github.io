@@ -612,7 +612,7 @@ section.talk{text-align:center;padding-top:110px}
     '    load_to_warehouse(checked) >> dbt_build()',
     ''
   ];
-  const packets = [];
+  const packets = [], embers = [];
   let bannerClock = 0;
   const stageX = [0.09, 0.33, 0.55, 0.76, 0.92];
   const paintBanner = () => {
@@ -620,7 +620,7 @@ section.talk{text-align:center;padding-top:110px}
     // night palette for the dark page, paper palette for the light page
     const night = docRoot.dataset.theme !== 'light';
     const pal = night
-      ? { top: '#16181d', bottom: '#0e0f12', code: 'rgba(226,232,240,.06)', codeKey: 'rgba(147,197,253,.13)', shadow: 'rgba(0,0,0,.4)', card: '#1b1d23', edge: '#3b3e48', ink: '#f4f4f5', soft: '#a1a1aa', faint: '#6b7280', pipe: '#33363e', raw: '#a1a1aa', clean: '#d4d4d8', bar: '#52525b', barTop: '#f4f4f5', rec: '#e4e4e7', ok: '#4ade80', bad: '#f87171' }
+      ? { top: '#120a08', bottom: '#070404', code: 'rgba(255,214,186,.055)', codeKey: 'rgba(251,146,60,.16)', shadow: 'rgba(0,0,0,.5)', card: '#1a1210', edge: '#4a2c20', ink: '#fff1e6', soft: '#c9a48f', faint: '#8a6a5a', pipe: '#3a2620', raw: '#c9a48f', clean: '#f5d0b5', bar: '#6b3a24', barTop: '#fb923c', rec: '#fde2cf', ok: '#fb923c', bad: '#ef4444', fire: true }
       : { top: '#fbfbf9', bottom: '#f0f1f3', code: 'rgba(24,24,27,.055)', codeKey: 'rgba(37,99,235,.11)', shadow: '#ebecee', card: '#ffffff', edge: '#27272a', ink: '#18181b', soft: '#71717a', faint: '#a1a1aa', pipe: '#d4d4d8', raw: '#52525b', clean: '#3f3f46', bar: '#a1a1aa', barTop: '#18181b', rec: '#27272a', ok: '#16a34a', bad: '#b91c1c' };
     const sky = pen.createLinearGradient(0, 0, 0, bh);
     sky.addColorStop(0, pal.top); sky.addColorStop(1, pal.bottom);
@@ -643,6 +643,27 @@ section.talk{text-align:center;padding-top:110px}
     const veil = pen.createLinearGradient(0, 0, 0, bh);
     veil.addColorStop(0, night ? 'rgba(22,24,29,.1)' : 'rgba(251,251,249,.1)'); veil.addColorStop(1, night ? 'rgba(14,15,18,.7)' : 'rgba(240,241,243,.7)');
     pen.fillStyle = veil; pen.fillRect(0, 0, bw, bh);
+    if (pal.fire) {
+      // a low fire burns along the bottom edge, embers drift up through the pipeline
+      const blaze = pen.createRadialGradient(bw * 0.55, bh * 1.15, 10, bw * 0.55, bh * 1.15, bw * 0.75);
+      const flick = 0.85 + 0.15 * Math.sin(bannerClock * 0.07) * Math.sin(bannerClock * 0.031);
+      blaze.addColorStop(0, `rgba(249,115,22,${0.55 * flick})`); blaze.addColorStop(0.35, `rgba(220,38,38,${0.22 * flick})`); blaze.addColorStop(1, 'rgba(0,0,0,0)');
+      pen.fillStyle = blaze; pen.fillRect(0, 0, bw, bh);
+      const sideGlow = pen.createRadialGradient(bw * 0.08, bh * 1.1, 5, bw * 0.08, bh * 1.1, bw * 0.35);
+      sideGlow.addColorStop(0, `rgba(251,146,60,${0.25 * flick})`); sideGlow.addColorStop(1, 'rgba(0,0,0,0)');
+      pen.fillStyle = sideGlow; pen.fillRect(0, 0, bw, bh);
+      if (embers.length < 46) embers.push({ x: Math.random() * bw, y: bh + 6, vy: 0.35 + Math.random() * 0.9, sway: Math.random() * 6.283, size: 0.8 + Math.random() * 1.8, life: 0 });
+      for (let e = embers.length - 1; e >= 0; e--) {
+        const em = embers[e];
+        em.life++; em.y -= em.vy; em.x += Math.sin(em.sway + em.life * 0.04) * 0.4;
+        const fade = Math.max(0, 1 - (bh - em.y) / (bh * 0.95));
+        if (fade <= 0 || em.x < -10 || em.x > bw + 10) { embers.splice(e, 1); continue; }
+        const glowR = em.size * 4;
+        const spark = pen.createRadialGradient(em.x, em.y, 0, em.x, em.y, glowR);
+        spark.addColorStop(0, `rgba(255,214,140,${0.9 * fade})`); spark.addColorStop(0.4, `rgba(249,115,22,${0.45 * fade})`); spark.addColorStop(1, 'rgba(249,115,22,0)');
+        pen.fillStyle = spark; pen.beginPath(); pen.arc(em.x, em.y, glowR, 0, 6.283); pen.fill();
+      }
+    }
 
     const midY = bh * 0.45, boxW = 92 * k, boxH = bh * 0.44, srcW = 64 * k, srcH = 24 * k;
     const sx = stageX.map(f => f * bw);
