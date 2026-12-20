@@ -69,7 +69,7 @@ section.col{padding-top:80px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 12px}
 </style>
 <header class="col top" id="home">
-  <div class="banner" aria-hidden="true"><canvas id="bannerArt"></canvas><span>Records moving through a medallion pipeline</span></div>
+  <div class="banner" aria-hidden="true"><canvas id="bannerArt"></canvas><span>A medallion pipeline over the dbt and Airflow code that runs it</span></div>
   <div class="idrow">
     <div class="who">
       <!-- to use a photo: replace PK with <img src="prem.jpg" alt="Prem Kumar"> -->
@@ -586,6 +586,32 @@ section.talk{text-align:center;padding-top:110px}
   let drift = 0, bannerPen, bw, bh;
   const sizeBanner = () => { [bannerPen, bw, bh] = fitCanvas(bannerCv); };
   // banner: records flow from sources through bronze, silver and gold layers into a dashboard
+  const codeLines = [
+    '-- models/gold/daily_prices.sql',
+    'with raw_prices as (',
+    "    select * from {{ source('api', 'prices') }}",
+    '),',
+    'cleaned as (',
+    '    select ticker, trade_date, close_price',
+    '    from raw_prices',
+    '    where close_price is not null',
+    '),',
+    'daily as (',
+    '    select ticker, trade_date,',
+    '           avg(close_price) as avg_close',
+    '    from cleaned',
+    '    group by ticker, trade_date',
+    ')',
+    'select * from daily',
+    '',
+    '# dags/nightly_load.py',
+    "@dag(schedule='@daily', catchup=False)",
+    'def nightly_load():',
+    '    raw = extract_from_api()',
+    '    checked = run_quality_checks(raw)',
+    '    load_to_warehouse(checked) >> dbt_build()',
+    ''
+  ];
   const packets = [];
   let bannerClock = 0;
   const stageX = [0.09, 0.33, 0.55, 0.76, 0.92];
@@ -594,17 +620,29 @@ section.talk{text-align:center;padding-top:110px}
     // night palette for the dark page, paper palette for the light page
     const night = docRoot.dataset.theme !== 'light';
     const pal = night
-      ? { top: '#141a17', bottom: '#0c0f0e', grid: 'rgba(255,255,255,.045)', glow: 'rgba(34,197,94,.16)', shadow: 'rgba(0,0,0,.35)', card: '#181d1b', edge: '#3a423e', ink: '#f4f4f5', soft: '#a1a1aa', faint: '#6b7280', pipe: '#2e3532', raw: '#a1a1aa', clean: '#d4d4d8', bar: '#52525b', barTop: '#f4f4f5', rec: '#e4e4e7', ok: '#4ade80', bad: '#f87171' }
-      : { top: '#fbfbf9', bottom: '#eef0f1', grid: 'rgba(17,17,19,.05)', glow: 'rgba(34,197,94,.10)', shadow: '#ebecee', card: '#ffffff', edge: '#27272a', ink: '#18181b', soft: '#71717a', faint: '#a1a1aa', pipe: '#d4d4d8', raw: '#52525b', clean: '#3f3f46', bar: '#a1a1aa', barTop: '#18181b', rec: '#27272a', ok: '#16a34a', bad: '#b91c1c' };
+      ? { top: '#16181d', bottom: '#0e0f12', code: 'rgba(226,232,240,.06)', codeKey: 'rgba(147,197,253,.13)', shadow: 'rgba(0,0,0,.4)', card: '#1b1d23', edge: '#3b3e48', ink: '#f4f4f5', soft: '#a1a1aa', faint: '#6b7280', pipe: '#33363e', raw: '#a1a1aa', clean: '#d4d4d8', bar: '#52525b', barTop: '#f4f4f5', rec: '#e4e4e7', ok: '#4ade80', bad: '#f87171' }
+      : { top: '#fbfbf9', bottom: '#f0f1f3', code: 'rgba(24,24,27,.055)', codeKey: 'rgba(37,99,235,.11)', shadow: '#ebecee', card: '#ffffff', edge: '#27272a', ink: '#18181b', soft: '#71717a', faint: '#a1a1aa', pipe: '#d4d4d8', raw: '#52525b', clean: '#3f3f46', bar: '#a1a1aa', barTop: '#18181b', rec: '#27272a', ok: '#16a34a', bad: '#b91c1c' };
     const sky = pen.createLinearGradient(0, 0, 0, bh);
     sky.addColorStop(0, pal.top); sky.addColorStop(1, pal.bottom);
     pen.fillStyle = sky; pen.fillRect(0, 0, bw, bh);
-    const halo = pen.createRadialGradient(bw * 0.62, bh * 0.45, 10, bw * 0.62, bh * 0.45, bw * 0.45);
-    halo.addColorStop(0, pal.glow); halo.addColorStop(1, 'rgba(0,0,0,0)');
-    pen.fillStyle = halo; pen.fillRect(0, 0, bw, bh);
-    pen.strokeStyle = pal.grid; pen.lineWidth = 1;
-    for (let gx = 0; gx < bw; gx += 24) { pen.beginPath(); pen.moveTo(gx + .5, 0); pen.lineTo(gx + .5, bh); pen.stroke(); }
-    for (let gy = 0; gy < bh; gy += 24) { pen.beginPath(); pen.moveTo(0, gy + .5); pen.lineTo(bw, gy + .5); pen.stroke(); }
+    // behind the pipeline: the dbt model and Airflow DAG that run it, scrolling like an editor
+    pen.font = `${11 * Math.max(.8, k)}px "JetBrains Mono", "SFMono-Regular", Menlo, monospace`; pen.textAlign = 'left';
+    const lineGap = 17 * Math.max(.8, k), loopLen = codeLines.length * lineGap, scroll = (bannerClock * 0.25) % loopLen;
+    const colW = Math.max(300, bw / 2);
+    for (let col = 0; col * colW < bw; col++) {
+      const offset = col % 2 ? loopLen / 2 : 0;
+      for (let i = -1; i < bh / lineGap + 2; i++) {
+        const pos = i * lineGap + scroll + offset;
+        const y = i * lineGap - ((scroll + offset) % lineGap) + 14;
+        const n = codeLines.length, line = codeLines[((Math.floor(pos / lineGap) % n) + n) % n];
+        const isKey = /^(with |select|from |where |group |@dag|def |--|#)/.test(line.trim());
+        pen.fillStyle = isKey ? pal.codeKey : pal.code;
+        pen.fillText(line, col * colW + 18, y);
+      }
+    }
+    const veil = pen.createLinearGradient(0, 0, 0, bh);
+    veil.addColorStop(0, night ? 'rgba(22,24,29,.1)' : 'rgba(251,251,249,.1)'); veil.addColorStop(1, night ? 'rgba(14,15,18,.7)' : 'rgba(240,241,243,.7)');
+    pen.fillStyle = veil; pen.fillRect(0, 0, bw, bh);
 
     const midY = bh * 0.45, boxW = 92 * k, boxH = bh * 0.44, srcW = 64 * k, srcH = 24 * k;
     const sx = stageX.map(f => f * bw);
