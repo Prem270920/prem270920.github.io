@@ -38,9 +38,9 @@ section.col{padding-top:80px}
 
 <style>
 .top{padding-top:40px}
-.banner{position:relative;height:clamp(160px,28vw,260px);border-radius:16px;overflow:hidden;background:#0f0f11;border:1px solid var(--line)}
+.banner{position:relative;height:clamp(160px,28vw,260px);border-radius:16px;overflow:hidden;background:#f4f5f4;border:1px solid var(--line)}
 .banner canvas{position:absolute;inset:0;width:100%;height:100%}
-.banner span{position:absolute;right:14px;top:12px;font-size:12px;color:#a1a1aa;background:rgba(15,15,17,.75);padding:3px 10px;border-radius:999px}
+.banner span{position:absolute;right:14px;top:12px;font-size:12px;color:#3f3f46;background:rgba(255,255,255,.85);border:1px solid #e4e4e7;padding:3px 10px;border-radius:999px}
 .top .idrow{margin-top:-48px;padding-left:20px;align-items:flex-start;position:relative;z-index:1}
 .top .avail{margin-top:58px}
 .top .face{width:96px;height:96px;font-size:42px;border:4px solid var(--bg);background:#1c1c20;color:#fff}
@@ -576,28 +576,45 @@ section.talk{text-align:center;padding-top:110px}
   let drift = 0, bannerPen, bw, bh;
   const sizeBanner = () => { [bannerPen, bw, bh] = fitCanvas(bannerCv); };
   const paintBanner = () => {
-    const gap = 7, pen = bannerPen;
-    pen.fillStyle = '#0f0f11'; pen.fillRect(0, 0, bw, bh);
-    pen.fillStyle = '#1d1d21';
-    for (let gx = 3; gx < bw; gx += gap) for (let gy = 3; gy < bh; gy += gap) pen.fillRect(gx, gy, 1, 1);
-    const ridgeAt = xx => { const u = xx / bw + drift; return bh * (0.56 - 0.17 * Math.sin(u * 5.1) - 0.09 * Math.sin(u * 13.7 + 1) - 0.05 * Math.sin(u * 31 + 2)); };
-    for (let x = 0; x < bw; x += gap) {
-      const u = x / bw + drift;
-      const ridge = bh * (0.56 - 0.17 * Math.sin(u * 5.1) - 0.09 * Math.sin(u * 13.7 + 1) - 0.05 * Math.sin(u * 31 + 2));
-      for (let y = 0; y < bh; y += gap) {
-        const below = y - ridge;
-        if (below < -2) continue;
-        const near = Math.max(0, 1 - below / (bh * 0.75));
-        pen.fillStyle = below < 6 ? '#fafafa' : near > 0.7 ? '#a1a1aa' : near > 0.4 ? '#52525b' : '#2a2a30';
-        pen.beginPath(); pen.arc(x + gap / 2, y + gap / 2, 0.6 + 2.3 * near * near, 0, 6.283); pen.fill();
+    // a bright paper sky with three dotted market ridges drifting at different speeds
+    const pen = bannerPen;
+    const sky = pen.createLinearGradient(0, 0, 0, bh);
+    sky.addColorStop(0, '#fbfbf9'); sky.addColorStop(1, '#eceff1');
+    pen.fillStyle = sky; pen.fillRect(0, 0, bw, bh);
+    pen.strokeStyle = 'rgba(17,17,19,.05)'; pen.lineWidth = 1;
+    for (let gx = 0; gx < bw; gx += 28) { pen.beginPath(); pen.moveTo(gx + .5, 0); pen.lineTo(gx + .5, bh); pen.stroke(); }
+    for (let gy = 0; gy < bh; gy += 28) { pen.beginPath(); pen.moveTo(0, gy + .5); pen.lineTo(bw, gy + .5); pen.stroke(); }
+    const ridges = [
+      { speed: 0.35, base: 0.40, amp: [0.10, 0.05, 0.03], seed: 2.1, gap: 9, dot: 1.4, ink: '#cfd4d8' },
+      { speed: 0.6, base: 0.52, amp: [0.13, 0.06, 0.035], seed: 4.7, gap: 8, dot: 1.8, ink: '#9aa3ab' },
+      { speed: 1, base: 0.62, amp: [0.17, 0.09, 0.05], seed: 0, gap: 7, dot: 2.3, ink: '#18181b' }
+    ];
+    const heightAt = (rg, xx) => { const u = xx / bw + drift * rg.speed; return bh * (rg.base - rg.amp[0] * Math.sin(u * 5.1 + rg.seed) - rg.amp[1] * Math.sin(u * 13.7 + 1 + rg.seed) - rg.amp[2] * Math.sin(u * 31 + 2 + rg.seed)); };
+    ridges.forEach((rg, depth) => {
+      for (let x = 0; x < bw; x += rg.gap) {
+        const top = heightAt(rg, x);
+        for (let y = top; y < bh; y += rg.gap) {
+          const fadeDown = Math.max(0, 1 - (y - top) / (bh * 0.55));
+          if (fadeDown <= 0.02) break;
+          pen.globalAlpha = depth === 2 ? 0.25 + 0.75 * fadeDown : fadeDown;
+          pen.fillStyle = rg.ink;
+          pen.beginPath(); pen.arc(x + rg.gap / 2, y, rg.dot * (0.45 + 0.55 * fadeDown), 0, 6.283); pen.fill();
+        }
       }
-    }
+    });
+    pen.globalAlpha = 1;
+    // a crisp line traces the front ridge, like the close price
+    const front = ridges[2];
+    pen.strokeStyle = '#18181b'; pen.lineWidth = 1.6; pen.beginPath();
+    for (let x = 0; x <= bw; x += 4) { const y = heightAt(front, x) - 5; x ? pen.lineTo(x, y) : pen.moveTo(x, y); }
+    pen.stroke();
     // the latest price glows green, like a live ticker
-    const liveX = bw * 0.86, liveY = ridgeAt(liveX);
-    pen.strokeStyle = 'rgba(74,222,128,.35)'; pen.setLineDash([2, 4]); pen.beginPath(); pen.moveTo(liveX, liveY); pen.lineTo(liveX, bh); pen.stroke(); pen.setLineDash([]);
-    const pulse = 6 + 4 * Math.abs(Math.sin(drift * 60));
-    pen.fillStyle = 'rgba(74,222,128,.18)'; pen.beginPath(); pen.arc(liveX, liveY, pulse + 6, 0, 6.283); pen.fill();
-    pen.fillStyle = '#4ade80'; pen.beginPath(); pen.arc(liveX, liveY, 4.5, 0, 6.283); pen.fill();
+    const liveX = bw * 0.84, liveY = heightAt(front, liveX) - 5;
+    pen.strokeStyle = 'rgba(22,163,74,.5)'; pen.setLineDash([3, 4]); pen.beginPath(); pen.moveTo(liveX, liveY); pen.lineTo(liveX, bh); pen.stroke(); pen.setLineDash([]);
+    const pulse = 7 + 5 * Math.abs(Math.sin(drift * 60));
+    pen.fillStyle = 'rgba(34,197,94,.2)'; pen.beginPath(); pen.arc(liveX, liveY, pulse + 5, 0, 6.283); pen.fill();
+    pen.fillStyle = '#16a34a'; pen.beginPath(); pen.arc(liveX, liveY, 5, 0, 6.283); pen.fill();
+    pen.strokeStyle = '#fff'; pen.lineWidth = 2; pen.stroke();
   };
 
   // footer art: a chip drawn in dots, with signals running out along its traces
