@@ -43,10 +43,10 @@ section.col{padding-top:80px}
 @media(max-width:600px){.banner span{display:none}}
 .banner span{position:absolute;right:14px;bottom:12px;font-size:12px;color:var(--mute);background:color-mix(in srgb,var(--bg) 80%,transparent);border:1px solid var(--line);padding:3px 10px;border-radius:999px}
 .top .idrow{margin-top:-48px;padding-left:20px;align-items:flex-start;position:relative;z-index:1}
-.top .badges{margin-top:58px}
+.top .badges{margin-top:18px;width:100%;justify-content:flex-start}
 .top .face{width:96px;height:96px;font-size:42px;border:4px solid var(--bg);background:#1c1c20;color:#fff}
 .top .who{flex-direction:column;align-items:flex-start;gap:14px}
-@media(max-width:560px){.top .idrow{padding-left:8px}.top .badges{position:absolute;right:0;top:56px;margin:0;flex-direction:column;align-items:flex-end;gap:6px}.top .avail{font-size:13px;padding:5px 12px}.top .face{width:80px;height:80px;font-size:34px}}
+@media(max-width:560px){.top .idrow{padding-left:8px}.top .badges{position:static;margin:16px 0 0;justify-content:flex-start;width:100%}.top .avail{font-size:13px;padding:5px 12px}.top .face{width:80px;height:80px;font-size:34px}}
 .idrow{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .who{display:flex;align-items:center;gap:18px}
 .face{width:76px;height:76px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font:italic 34px "Instrument Serif",serif;flex:none;overflow:hidden}
@@ -62,7 +62,7 @@ section.col{padding-top:80px}
 .avail{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
 .avail i{width:7px;height:7px;border-radius:50%;background:#22c55e}
 .badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
-.avail.ai svg{color:var(--blue)}
+.avail.ai svg,.avail .tick2{color:var(--blue)}
 .intro{margin-top:34px}
 .intro p{color:var(--mute);font-size:16.5px;max-width:64ch}
 .intro b{color:var(--ink);font-weight:500}
@@ -76,27 +76,27 @@ section.col{padding-top:80px}
       <div class="face">PK</div>
       <div><h1>Prem Kumar</h1><p class="tagline"><span>I'm a</span><b id="roleWord">Data Engineer</b><span>&amp;</span><em>Analytics Engineer</em></p></div>
     </div>
-    <div class="badges"><span class="avail ai"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2l2.1 6.4L20.5 10l-6.4 2.1L12 18.5l-2.1-6.4L3.5 10l6.4-1.6z"/><path d="M19 15l.9 2.6 2.6.9-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9z"/></svg>AI native</span><span class="avail"><i></i>Open to work</span></div>
+    <div class="badges"><span class="avail ai"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2l2.1 6.4L20.5 10l-6.4 2.1L12 18.5l-2.1-6.4L3.5 10l6.4-1.6z"/><path d="M19 15l.9 2.6 2.6.9-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9z"/></svg>AI native</span><span class="avail"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Full working rights</span><span class="avail"><i></i>Open to work</span></div>
   </div>
   <div class="intro">
-    <p>I build data pipelines that <b>check their own results</b>, and turn the data into products people can use. I spent two years at <b>Tata Consultancy Services</b> as a data engineer and backend developer, and completed a <b>Master of Data Science at Monash University</b>.</p>
-    <p>I am <b>AI native</b>. I use Claude Code, AI agents and LLMs every day to design, build, test and ship faster, and I build AI features like RAG and agentic workflows into my own products.</p>
-    <p>I have full working rights in Australia and can start immediately. I am now learning Databricks and Snowflake, and looking for a data engineering or analytics engineering role in Australia.</p>
+    <p>I build data pipelines that <b>check their own results</b>. Two years as a data engineer at <b>TCS</b>, and a <b>Master of Data Science from Monash</b>.</p>
+    <p><b>AI native.</b> I use Claude Code, agents and LLMs every day, and build RAG and agentic features into my own products.</p>
   </div>
   <div class="acts">
     <a class="btn main" href="#contact">Get in touch</a>
     <a class="btn" href="PremKumar_Resume.pdf" target="_blank" rel="noopener">View resume</a>
-    <a class="btn" href="https://github.com/Prem270920" target="_blank" rel="noopener">View GitHub</a>
+    <a class="btn" href="https://github.com/Prem270920" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/prem-kumar-s-de" target="_blank" rel="noopener">LinkedIn</a>
   </div>
-  <nav class="ic" aria-label="Profiles">
-    <a href="https://github.com/Prem270920" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
-    <a href="https://www.linkedin.com/in/prem-kumar-s-de" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.8v.1M12 16v-5.5M12 13c0-1.6 1-2.5 2.2-2.5S16 11.2 16 13v3"/></svg></a>
-    <a href="mailto:sathishpremkumar27@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
-  </nav>
 </header>
 
 <style>
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tools{margin-top:22px;border-top:1px solid var(--line)}
+.tgroup{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.tgroup h3{font:600 14px Inter,sans-serif;font-style:normal;padding-top:6px}
+.tgroup div{display:flex;flex-wrap:wrap;gap:8px}
+.tgroup.next span{border-color:color-mix(in srgb,var(--blue) 55%,transparent);color:var(--ink)}
+@media(max-width:560px){.tgroup{grid-template-columns:minmax(0,1fr);gap:8px}}
 .tools span{padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:14.5px;color:var(--mute)}
 </style>
 <section class="col" id="stack">
@@ -365,8 +365,15 @@ section.talk{text-align:center;padding-top:110px}
     try { localStorage.setItem('premLook', swapped); } catch (e) {}
   });
 
-  document.getElementById('tools').innerHTML = ['Python', 'SQL', 'JavaScript', 'R', 'Bash', 'BigQuery', 'Dataflow', 'Apache Kafka', 'Apache Airflow', 'dbt', 'DuckDB', 'PostgreSQL', 'SQLAlchemy', 'Docker', 'GitHub Actions', 'FastAPI', 'Django', 'React', 'pandas', 'NumPy', 'scikit-learn', 'PyTorch', 'LightGBM', 'XGBoost', 'statsmodels', 'LLMs and RAG', 'Streamlit']
-    .map(t => `<span>${t}</span>`).join('');
+  const stackGroups = [
+    ['Languages', ['Python', 'SQL', 'JavaScript', 'R', 'Bash']],
+    ['Data engineering', ['BigQuery', 'Dataflow', 'Apache Kafka', 'Apache Airflow', 'dbt', 'DuckDB', 'PostgreSQL', 'SQLAlchemy']],
+    ['ML and AI', ['pandas', 'NumPy', 'scikit-learn', 'PyTorch', 'LightGBM', 'XGBoost', 'statsmodels', 'LLMs and RAG']],
+    ['Delivery', ['Docker', 'GitHub Actions', 'FastAPI', 'Django', 'React', 'Streamlit']],
+    ['Learning now', ['Databricks', 'Snowflake'], 'next']
+  ];
+  document.getElementById('tools').innerHTML = stackGroups.map(([head, items, tone]) =>
+    `<div class="tgroup${tone ? ' ' + tone : ''}"><h3>${head}</h3><div>${items.map(t => `<span>${t}</span>`).join('')}</div></div>`).join('');
 
   // quiet line sketches for the project covers
   // project covers: light paper cards with ink charts built from each project's real results
@@ -561,7 +568,7 @@ section.talk{text-align:center;padding-top:110px}
   const stillMode = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // the role word types itself out, waits, then backspaces into the next one
-  const roleList = ['Data Engineer', 'Pipeline Builder', 'Python Developer', 'ML Builder'];
+  const roleList = ['Data Engineer', 'Pipeline Builder', 'Python Developer', 'Data Modeller'];
   const roleBox = document.getElementById('roleWord');
   let roleSpot = 0, shown = roleList[0].length, erasing = false;
   const typeTick = () => {
@@ -646,9 +653,9 @@ section.talk{text-align:center;padding-top:110px}
     }
 
     // dashboard: a small live chart
-    const dashW = 68 * k, dashH = boxH * 0.8;
+    const dashW = 68 * k, dashH = boxH;
     box(sx[4], midY, dashW, dashH);
-    title('Dashboard', sx[4], midY - dashH / 2 - 9 * k, 15);
+    title('Dashboard', sx[4], midY - boxH / 2 - 9 * k, 15);
     pen.strokeStyle = pal.ok; pen.lineWidth = 1.6; pen.beginPath();
     for (let i = 0; i <= 12; i++) { const px = sx[4] - dashW / 2 + 8 * k + i * (dashW - 16 * k) / 12, py = midY + dashH * 0.25 - i * dashH * 0.03 - 6 * k * Math.sin(i * 0.9 + bannerClock * 0.03); i ? pen.lineTo(px, py) : pen.moveTo(px, py); }
     pen.stroke();
