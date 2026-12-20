@@ -38,15 +38,15 @@ section.col{padding-top:80px}
 
 <style>
 .top{padding-top:40px}
-.banner{position:relative;height:clamp(160px,28vw,260px);border-radius:16px;overflow:hidden;background:#f4f5f4;border:1px solid var(--line)}
+.banner{position:relative;height:clamp(160px,28vw,260px);border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
 .banner canvas{position:absolute;inset:0;width:100%;height:100%}
 @media(max-width:600px){.banner span{display:none}}
-.banner span{position:absolute;right:14px;bottom:12px;font-size:12px;color:#3f3f46;background:rgba(255,255,255,.85);border:1px solid #e4e4e7;padding:3px 10px;border-radius:999px}
+.banner span{position:absolute;right:14px;bottom:12px;font-size:12px;color:var(--mute);background:color-mix(in srgb,var(--bg) 80%,transparent);border:1px solid var(--line);padding:3px 10px;border-radius:999px}
 .top .idrow{margin-top:-48px;padding-left:20px;align-items:flex-start;position:relative;z-index:1}
-.top .avail{margin-top:58px}
+.top .badges{margin-top:58px}
 .top .face{width:96px;height:96px;font-size:42px;border:4px solid var(--bg);background:#1c1c20;color:#fff}
 .top .who{flex-direction:column;align-items:flex-start;gap:14px}
-@media(max-width:560px){.top .idrow{padding-left:8px}.top .avail{position:absolute;right:0;top:56px;margin:0;font-size:13px}.top .face{width:80px;height:80px;font-size:34px}}
+@media(max-width:560px){.top .idrow{padding-left:8px}.top .badges{position:absolute;right:0;top:56px;margin:0;flex-direction:column;align-items:flex-end;gap:6px}.top .avail{font-size:13px;padding:5px 12px}.top .face{width:80px;height:80px;font-size:34px}}
 .idrow{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .who{display:flex;align-items:center;gap:18px}
 .face{width:76px;height:76px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font:italic 34px "Instrument Serif",serif;flex:none;overflow:hidden}
@@ -61,6 +61,8 @@ section.col{padding-top:80px}
 @media(max-width:400px){.tagline{gap:6px}}
 .avail{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
 .avail i{width:7px;height:7px;border-radius:50%;background:#22c55e}
+.badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.avail.ai svg{color:var(--blue)}
 .intro{margin-top:34px}
 .intro p{color:var(--mute);font-size:16.5px;max-width:64ch}
 .intro b{color:var(--ink);font-weight:500}
@@ -74,10 +76,11 @@ section.col{padding-top:80px}
       <div class="face">PK</div>
       <div><h1>Prem Kumar</h1><p class="tagline"><span>I'm a</span><b id="roleWord">Data Engineer</b><span>&amp;</span><em>Analytics Engineer</em></p></div>
     </div>
-    <span class="avail"><i></i>Open to work</span>
+    <div class="badges"><span class="avail ai"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2l2.1 6.4L20.5 10l-6.4 2.1L12 18.5l-2.1-6.4L3.5 10l6.4-1.6z"/><path d="M19 15l.9 2.6 2.6.9-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9z"/></svg>AI native</span><span class="avail"><i></i>Open to work</span></div>
   </div>
   <div class="intro">
     <p>I build data pipelines that <b>check their own results</b>, and turn the data into products people can use. I spent two years at <b>Tata Consultancy Services</b> as a data engineer and backend developer, and completed a <b>Master of Data Science at Monash University</b>.</p>
+    <p>I am <b>AI native</b>. I use Claude Code, AI agents and LLMs every day to design, build, test and ship faster, and I build AI features like RAG and agentic workflows into my own products.</p>
     <p>I have full working rights in Australia and can start immediately. I am now learning Databricks and Snowflake, and looking for a data engineering or analytics engineering role in Australia.</p>
   </div>
   <div class="acts">
@@ -581,56 +584,64 @@ section.talk{text-align:center;padding-top:110px}
   const stageX = [0.09, 0.33, 0.55, 0.76, 0.92];
   const paintBanner = () => {
     const pen = bannerPen, k = Math.min(1, bw / 760);
+    // night palette for the dark page, paper palette for the light page
+    const night = docRoot.dataset.theme !== 'light';
+    const pal = night
+      ? { top: '#141a17', bottom: '#0c0f0e', grid: 'rgba(255,255,255,.045)', glow: 'rgba(34,197,94,.16)', shadow: 'rgba(0,0,0,.35)', card: '#181d1b', edge: '#3a423e', ink: '#f4f4f5', soft: '#a1a1aa', faint: '#6b7280', pipe: '#2e3532', raw: '#a1a1aa', clean: '#d4d4d8', bar: '#52525b', barTop: '#f4f4f5', rec: '#e4e4e7', ok: '#4ade80', bad: '#f87171' }
+      : { top: '#fbfbf9', bottom: '#eef0f1', grid: 'rgba(17,17,19,.05)', glow: 'rgba(34,197,94,.10)', shadow: '#ebecee', card: '#ffffff', edge: '#27272a', ink: '#18181b', soft: '#71717a', faint: '#a1a1aa', pipe: '#d4d4d8', raw: '#52525b', clean: '#3f3f46', bar: '#a1a1aa', barTop: '#18181b', rec: '#27272a', ok: '#16a34a', bad: '#b91c1c' };
     const sky = pen.createLinearGradient(0, 0, 0, bh);
-    sky.addColorStop(0, '#fbfbf9'); sky.addColorStop(1, '#eef0f1');
+    sky.addColorStop(0, pal.top); sky.addColorStop(1, pal.bottom);
     pen.fillStyle = sky; pen.fillRect(0, 0, bw, bh);
-    pen.strokeStyle = 'rgba(17,17,19,.05)'; pen.lineWidth = 1;
+    const halo = pen.createRadialGradient(bw * 0.62, bh * 0.45, 10, bw * 0.62, bh * 0.45, bw * 0.45);
+    halo.addColorStop(0, pal.glow); halo.addColorStop(1, 'rgba(0,0,0,0)');
+    pen.fillStyle = halo; pen.fillRect(0, 0, bw, bh);
+    pen.strokeStyle = pal.grid; pen.lineWidth = 1;
     for (let gx = 0; gx < bw; gx += 24) { pen.beginPath(); pen.moveTo(gx + .5, 0); pen.lineTo(gx + .5, bh); pen.stroke(); }
     for (let gy = 0; gy < bh; gy += 24) { pen.beginPath(); pen.moveTo(0, gy + .5); pen.lineTo(bw, gy + .5); pen.stroke(); }
 
     const midY = bh * 0.45, boxW = 92 * k, boxH = bh * 0.44, srcW = 64 * k, srcH = 24 * k;
     const sx = stageX.map(f => f * bw);
     const srcY = [midY - bh * 0.22, midY, midY + bh * 0.22];
-    const box = (cx, cy, w, h, fill = '#fff') => {
-      pen.fillStyle = '#ebecee'; pen.beginPath(); pen.roundRect(cx - w / 2 + 2, cy - h / 2 + 3, w, h, 6 * k); pen.fill();
-      pen.fillStyle = fill; pen.strokeStyle = '#27272a'; pen.lineWidth = .9; pen.beginPath(); pen.roundRect(cx - w / 2, cy - h / 2, w, h, 6 * k); pen.fill(); pen.stroke();
+    const box = (cx, cy, w, h, fill = pal.card) => {
+      pen.fillStyle = pal.shadow; pen.beginPath(); pen.roundRect(cx - w / 2 + 2, cy - h / 2 + 3, w, h, 6 * k); pen.fill();
+      pen.fillStyle = fill; pen.strokeStyle = pal.edge; pen.lineWidth = .9; pen.beginPath(); pen.roundRect(cx - w / 2, cy - h / 2, w, h, 6 * k); pen.fill(); pen.stroke();
     };
-    const label = (word, x, y, size = 11, color = '#18181b', weight = 600) => { pen.fillStyle = color; pen.font = `${weight} ${size * Math.max(.8, k)}px Inter, sans-serif`; pen.textAlign = 'center'; pen.fillText(word, x, y); };
-    const title = (word, x, y, size = 17) => { pen.fillStyle = '#18181b'; pen.font = `italic ${size * Math.max(.62, k)}px "Instrument Serif", Georgia, serif`; pen.textAlign = 'center'; pen.fillText(word, x, y); };
+    const label = (word, x, y, size = 11, color = pal.ink, weight = 600) => { pen.fillStyle = color; pen.font = `${weight} ${size * Math.max(.8, k)}px Inter, sans-serif`; pen.textAlign = 'center'; pen.fillText(word, x, y); };
+    const title = (word, x, y, size = 17) => { pen.fillStyle = pal.ink; pen.font = `italic ${size * Math.max(.62, k)}px "Instrument Serif", Georgia, serif`; pen.textAlign = 'center'; pen.fillText(word, x, y); };
 
     // pipes between stages
-    pen.strokeStyle = '#d4d4d8'; pen.lineWidth = 1;
+    pen.strokeStyle = pal.pipe; pen.lineWidth = 1;
     srcY.forEach(y => { pen.beginPath(); pen.moveTo(sx[0] + srcW / 2, y); pen.bezierCurveTo(sx[0] + srcW, y, sx[1] - boxW, midY, sx[1] - boxW / 2, midY); pen.stroke(); });
     for (let i = 1; i < 4; i++) { pen.beginPath(); pen.moveTo(sx[i] + boxW / 2, midY); pen.lineTo(sx[i + 1] - (i === 3 ? 34 * k : boxW / 2), midY); pen.stroke(); }
 
     // sources
-    ['API', 'Kafka', 'Files'].forEach((name, i) => { box(sx[0], srcY[i], srcW, srcH); label(name, sx[0], srcY[i] + 4 * k, 10, '#27272a', 500); });
+    ['API', 'Kafka', 'Files'].forEach((name, i) => { box(sx[0], srcY[i], srcW, srcH); label(name, sx[0], srcY[i] + 4 * k, 10, pal.ink, 500); });
 
     // bronze: raw records, scattered
     box(sx[1], midY, boxW, boxH);
-    title('Bronze', sx[1], midY - boxH / 2 - 9 * k); label('raw', sx[1], midY + boxH / 2 + 15 * k, 9, '#a1a1aa', 500);
-    pen.fillStyle = '#52525b';
+    title('Bronze', sx[1], midY - boxH / 2 - 9 * k); label('raw', sx[1], midY + boxH / 2 + 15 * k, 9, pal.faint, 500);
+    pen.fillStyle = pal.raw;
     for (let n = 0; n < 34; n++) { const jx = Math.sin(n * 12.9 + bannerClock * 0.02) * 0.5 + 0.5, jy = Math.cos(n * 7.3 + bannerClock * 0.015) * 0.5 + 0.5; pen.globalAlpha = 0.45; pen.beginPath(); pen.arc(sx[1] - boxW / 2 + 10 * k + jx * (boxW - 20 * k), midY - boxH / 2 + 10 * k + jy * (boxH - 20 * k), 1.8 * k, 0, 6.283); pen.fill(); }
     pen.globalAlpha = 1;
 
     // quality gate between bronze and silver
     const gateX = (sx[1] + sx[2]) / 2;
-    pen.strokeStyle = '#a1a1aa'; pen.setLineDash([2, 4]); pen.beginPath(); pen.moveTo(gateX, midY - boxH * 0.42); pen.lineTo(gateX, midY + boxH * 0.42); pen.stroke(); pen.setLineDash([]);
-    label('checks', gateX, midY - boxH * 0.42 - 7 * k, 9, '#71717a', 500);
+    pen.strokeStyle = pal.faint; pen.setLineDash([2, 4]); pen.beginPath(); pen.moveTo(gateX, midY - boxH * 0.42); pen.lineTo(gateX, midY + boxH * 0.42); pen.stroke(); pen.setLineDash([]);
+    label('checks', gateX, midY - boxH * 0.42 - 7 * k, 9, pal.soft, 500);
 
     // silver: clean records, in order
     box(sx[2], midY, boxW, boxH);
-    title('Silver', sx[2], midY - boxH / 2 - 9 * k); label('cleaned', sx[2], midY + boxH / 2 + 15 * k, 9, '#a1a1aa', 500);
-    pen.fillStyle = '#3f3f46';
+    title('Silver', sx[2], midY - boxH / 2 - 9 * k); label('cleaned', sx[2], midY + boxH / 2 + 15 * k, 9, pal.faint, 500);
+    pen.fillStyle = pal.clean;
     const cols = 6, rows = 5;
     for (let c = 0; c < cols; c++) for (let r = 0; r < rows; r++) pen.fillRect(sx[2] - boxW / 2 + 14 * k + c * (boxW - 28 * k) / (cols - 1) - 2.5 * k, midY - boxH / 2 + 14 * k + r * (boxH - 28 * k) / (rows - 1) - 2 * k, 4 * k, 4 * k);
 
     // gold: modelled tables, as bars that breathe
     box(sx[3], midY, boxW, boxH);
-    title('Gold', sx[3], midY - boxH / 2 - 9 * k); label('modelled', sx[3], midY + boxH / 2 + 15 * k, 9, '#a1a1aa', 500);
+    title('Gold', sx[3], midY - boxH / 2 - 9 * k); label('modelled', sx[3], midY + boxH / 2 + 15 * k, 9, pal.faint, 500);
     for (let bIdx = 0; bIdx < 5; bIdx++) {
       const hgt = (0.35 + 0.5 * (0.5 + 0.5 * Math.sin(bannerClock * 0.02 + bIdx * 1.3))) * (boxH - 26 * k);
-      pen.fillStyle = bIdx === 4 ? '#18181b' : '#a1a1aa';
+      pen.fillStyle = bIdx === 4 ? pal.barTop : pal.bar;
       pen.fillRect(sx[3] - boxW / 2 + 13 * k + bIdx * (boxW - 26 * k) / 5, midY + boxH / 2 - 12 * k - hgt, (boxW - 26 * k) / 5 - 4 * k, hgt);
     }
 
@@ -638,7 +649,7 @@ section.talk{text-align:center;padding-top:110px}
     const dashW = 68 * k, dashH = boxH * 0.8;
     box(sx[4], midY, dashW, dashH);
     title('Dashboard', sx[4], midY - dashH / 2 - 9 * k, 15);
-    pen.strokeStyle = '#16a34a'; pen.lineWidth = 1.6; pen.beginPath();
+    pen.strokeStyle = pal.ok; pen.lineWidth = 1.6; pen.beginPath();
     for (let i = 0; i <= 12; i++) { const px = sx[4] - dashW / 2 + 8 * k + i * (dashW - 16 * k) / 12, py = midY + dashH * 0.25 - i * dashH * 0.03 - 6 * k * Math.sin(i * 0.9 + bannerClock * 0.03); i ? pen.lineTo(px, py) : pen.moveTo(px, py); }
     pen.stroke();
 
@@ -657,7 +668,7 @@ section.talk{text-align:center;padding-top:110px}
       const [px, py] = pointAt(pk);
       if (pk.bad && px >= gateX) { pk.drop = (pk.drop || 0) + 1; }
       if (pk.drop) {
-        pen.globalAlpha = Math.max(0, 1 - pk.drop / 30); pen.fillStyle = '#b91c1c';
+        pen.globalAlpha = Math.max(0, 1 - pk.drop / 30); pen.fillStyle = pal.bad;
         pen.beginPath(); pen.arc(gateX, py + pk.drop * 1.4, 3 * k, 0, 6.283); pen.fill(); pen.globalAlpha = 1;
         if (pk.drop > 30) packets.splice(i, 1);
         continue;
@@ -665,7 +676,7 @@ section.talk{text-align:center;padding-top:110px}
       if (pk.t >= 0.99) { packets.splice(i, 1); continue; }
       const insideBox = [sx[1], sx[2], sx[3]].some(cx => Math.abs(px - cx) < boxW / 2);
       if (insideBox) continue;
-      pen.fillStyle = px > gateX ? '#16a34a' : '#27272a';
+      pen.fillStyle = px > gateX ? pal.ok : pal.rec;
       pen.beginPath(); pen.arc(px, py, 2.4 * k, 0, 6.283); pen.fill();
     }
     bannerClock++;
@@ -729,7 +740,7 @@ section.talk{text-align:center;padding-top:110px}
   resetArt();
   const artWatch = new ResizeObserver(resetArt);
   artWatch.observe(document.body);
-  modeBtn.addEventListener('click', () => paintChip());
+  modeBtn.addEventListener('click', () => { paintChip(); paintBanner(); });
   if (!stillMode) {
     let lastBanner = 0;
     const loop = now => {
