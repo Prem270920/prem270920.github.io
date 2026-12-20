@@ -592,57 +592,58 @@ section.talk{text-align:center;padding-top:110px}
     const sx = stageX.map(f => f * bw);
     const srcY = [midY - bh * 0.22, midY, midY + bh * 0.22];
     const box = (cx, cy, w, h, fill = '#fff') => {
-      pen.fillStyle = '#e2e4e7'; pen.beginPath(); pen.roundRect(cx - w / 2 + 3, cy - h / 2 + 4, w, h, 8 * k); pen.fill();
-      pen.fillStyle = fill; pen.strokeStyle = '#18181b'; pen.lineWidth = 1; pen.beginPath(); pen.roundRect(cx - w / 2, cy - h / 2, w, h, 8 * k); pen.fill(); pen.stroke();
+      pen.fillStyle = '#ebecee'; pen.beginPath(); pen.roundRect(cx - w / 2 + 2, cy - h / 2 + 3, w, h, 6 * k); pen.fill();
+      pen.fillStyle = fill; pen.strokeStyle = '#27272a'; pen.lineWidth = .9; pen.beginPath(); pen.roundRect(cx - w / 2, cy - h / 2, w, h, 6 * k); pen.fill(); pen.stroke();
     };
     const label = (word, x, y, size = 11, color = '#18181b', weight = 600) => { pen.fillStyle = color; pen.font = `${weight} ${size * Math.max(.8, k)}px Inter, sans-serif`; pen.textAlign = 'center'; pen.fillText(word, x, y); };
+    const title = (word, x, y, size = 17) => { pen.fillStyle = '#18181b'; pen.font = `italic ${size * Math.max(.62, k)}px "Instrument Serif", Georgia, serif`; pen.textAlign = 'center'; pen.fillText(word, x, y); };
 
     // pipes between stages
-    pen.strokeStyle = '#c9ccd1'; pen.lineWidth = 1.2;
+    pen.strokeStyle = '#d4d4d8'; pen.lineWidth = 1;
     srcY.forEach(y => { pen.beginPath(); pen.moveTo(sx[0] + srcW / 2, y); pen.bezierCurveTo(sx[0] + srcW, y, sx[1] - boxW, midY, sx[1] - boxW / 2, midY); pen.stroke(); });
     for (let i = 1; i < 4; i++) { pen.beginPath(); pen.moveTo(sx[i] + boxW / 2, midY); pen.lineTo(sx[i + 1] - (i === 3 ? 34 * k : boxW / 2), midY); pen.stroke(); }
 
     // sources
-    ['API', 'Kafka', 'Files'].forEach((name, i) => { box(sx[0], srcY[i], srcW, srcH); label(name, sx[0], srcY[i] + 4 * k, 10.5); });
+    ['API', 'Kafka', 'Files'].forEach((name, i) => { box(sx[0], srcY[i], srcW, srcH); label(name, sx[0], srcY[i] + 4 * k, 10, '#27272a', 500); });
 
     // bronze: raw records, scattered
     box(sx[1], midY, boxW, boxH);
-    label('Bronze', sx[1], midY - boxH / 2 - 8 * k, 11, '#8a5a2b'); label('raw', sx[1], midY + boxH / 2 + 15 * k, 9.5, '#71717a', 500);
-    pen.fillStyle = '#a16207';
-    for (let n = 0; n < 34; n++) { const jx = Math.sin(n * 12.9 + bannerClock * 0.02) * 0.5 + 0.5, jy = Math.cos(n * 7.3 + bannerClock * 0.015) * 0.5 + 0.5; pen.globalAlpha = 0.55; pen.beginPath(); pen.arc(sx[1] - boxW / 2 + 10 * k + jx * (boxW - 20 * k), midY - boxH / 2 + 10 * k + jy * (boxH - 20 * k), 2.2 * k, 0, 6.283); pen.fill(); }
+    title('Bronze', sx[1], midY - boxH / 2 - 9 * k); label('raw', sx[1], midY + boxH / 2 + 15 * k, 9, '#a1a1aa', 500);
+    pen.fillStyle = '#52525b';
+    for (let n = 0; n < 34; n++) { const jx = Math.sin(n * 12.9 + bannerClock * 0.02) * 0.5 + 0.5, jy = Math.cos(n * 7.3 + bannerClock * 0.015) * 0.5 + 0.5; pen.globalAlpha = 0.45; pen.beginPath(); pen.arc(sx[1] - boxW / 2 + 10 * k + jx * (boxW - 20 * k), midY - boxH / 2 + 10 * k + jy * (boxH - 20 * k), 1.8 * k, 0, 6.283); pen.fill(); }
     pen.globalAlpha = 1;
 
     // quality gate between bronze and silver
     const gateX = (sx[1] + sx[2]) / 2;
-    pen.strokeStyle = '#18181b'; pen.setLineDash([3, 3]); pen.beginPath(); pen.moveTo(gateX, midY - boxH * 0.42); pen.lineTo(gateX, midY + boxH * 0.42); pen.stroke(); pen.setLineDash([]);
-    label('checks', gateX, midY - boxH * 0.42 - 7 * k, 9.5, '#16a34a');
+    pen.strokeStyle = '#a1a1aa'; pen.setLineDash([2, 4]); pen.beginPath(); pen.moveTo(gateX, midY - boxH * 0.42); pen.lineTo(gateX, midY + boxH * 0.42); pen.stroke(); pen.setLineDash([]);
+    label('checks', gateX, midY - boxH * 0.42 - 7 * k, 9, '#71717a', 500);
 
     // silver: clean records, in order
     box(sx[2], midY, boxW, boxH);
-    label('Silver', sx[2], midY - boxH / 2 - 8 * k, 11, '#52525b'); label('cleaned', sx[2], midY + boxH / 2 + 15 * k, 9.5, '#71717a', 500);
-    pen.fillStyle = '#71717a';
+    title('Silver', sx[2], midY - boxH / 2 - 9 * k); label('cleaned', sx[2], midY + boxH / 2 + 15 * k, 9, '#a1a1aa', 500);
+    pen.fillStyle = '#3f3f46';
     const cols = 6, rows = 5;
-    for (let c = 0; c < cols; c++) for (let r = 0; r < rows; r++) pen.fillRect(sx[2] - boxW / 2 + 14 * k + c * (boxW - 28 * k) / (cols - 1) - 2.5 * k, midY - boxH / 2 + 14 * k + r * (boxH - 28 * k) / (rows - 1) - 2.5 * k, 5 * k, 5 * k);
+    for (let c = 0; c < cols; c++) for (let r = 0; r < rows; r++) pen.fillRect(sx[2] - boxW / 2 + 14 * k + c * (boxW - 28 * k) / (cols - 1) - 2.5 * k, midY - boxH / 2 + 14 * k + r * (boxH - 28 * k) / (rows - 1) - 2 * k, 4 * k, 4 * k);
 
     // gold: modelled tables, as bars that breathe
     box(sx[3], midY, boxW, boxH);
-    label('Gold', sx[3], midY - boxH / 2 - 8 * k, 11, '#a16207'); label('modelled', sx[3], midY + boxH / 2 + 15 * k, 9.5, '#71717a', 500);
+    title('Gold', sx[3], midY - boxH / 2 - 9 * k); label('modelled', sx[3], midY + boxH / 2 + 15 * k, 9, '#a1a1aa', 500);
     for (let bIdx = 0; bIdx < 5; bIdx++) {
       const hgt = (0.35 + 0.5 * (0.5 + 0.5 * Math.sin(bannerClock * 0.02 + bIdx * 1.3))) * (boxH - 26 * k);
-      pen.fillStyle = bIdx === 4 ? '#ca8a04' : '#d6a940';
+      pen.fillStyle = bIdx === 4 ? '#18181b' : '#a1a1aa';
       pen.fillRect(sx[3] - boxW / 2 + 13 * k + bIdx * (boxW - 26 * k) / 5, midY + boxH / 2 - 12 * k - hgt, (boxW - 26 * k) / 5 - 4 * k, hgt);
     }
 
     // dashboard: a small live chart
     const dashW = 68 * k, dashH = boxH * 0.8;
     box(sx[4], midY, dashW, dashH);
-    label('Dashboard', sx[4], midY - dashH / 2 - 8 * k, 10.5);
+    title('Dashboard', sx[4], midY - dashH / 2 - 9 * k, 15);
     pen.strokeStyle = '#16a34a'; pen.lineWidth = 1.6; pen.beginPath();
     for (let i = 0; i <= 12; i++) { const px = sx[4] - dashW / 2 + 8 * k + i * (dashW - 16 * k) / 12, py = midY + dashH * 0.25 - i * dashH * 0.03 - 6 * k * Math.sin(i * 0.9 + bannerClock * 0.03); i ? pen.lineTo(px, py) : pen.moveTo(px, py); }
     pen.stroke();
 
     // records travelling through the pipeline
-    if (bannerClock % 6 === 0) packets.push({ lane: (bannerClock / 6) % 3, t: 0, bad: Math.random() < 0.12 });
+    if (bannerClock % 8 === 0) packets.push({ lane: (bannerClock / 8) % 3, t: 0, bad: Math.random() < 0.12 });
     const pointAt = (pk) => {
       const t = pk.t, y0 = srcY[pk.lane];
       if (t < 0.25) { const u = t / 0.25, x1 = sx[0] + srcW / 2, x2 = sx[1] - boxW / 2; return [x1 + (x2 - x1) * u, y0 + (midY - y0) * (u * u * (3 - 2 * u))]; }
@@ -652,11 +653,11 @@ section.talk{text-align:center;padding-top:110px}
     };
     for (let i = packets.length - 1; i >= 0; i--) {
       const pk = packets[i];
-      pk.t += 0.0045;
+      pk.t += 0.0036;
       const [px, py] = pointAt(pk);
       if (pk.bad && px >= gateX) { pk.drop = (pk.drop || 0) + 1; }
       if (pk.drop) {
-        pen.globalAlpha = Math.max(0, 1 - pk.drop / 30); pen.fillStyle = '#dc2626';
+        pen.globalAlpha = Math.max(0, 1 - pk.drop / 30); pen.fillStyle = '#b91c1c';
         pen.beginPath(); pen.arc(gateX, py + pk.drop * 1.4, 3 * k, 0, 6.283); pen.fill(); pen.globalAlpha = 1;
         if (pk.drop > 30) packets.splice(i, 1);
         continue;
@@ -664,8 +665,8 @@ section.talk{text-align:center;padding-top:110px}
       if (pk.t >= 0.99) { packets.splice(i, 1); continue; }
       const insideBox = [sx[1], sx[2], sx[3]].some(cx => Math.abs(px - cx) < boxW / 2);
       if (insideBox) continue;
-      pen.fillStyle = px > gateX ? '#16a34a' : '#18181b';
-      pen.beginPath(); pen.arc(px, py, 3 * k, 0, 6.283); pen.fill();
+      pen.fillStyle = px > gateX ? '#16a34a' : '#27272a';
+      pen.beginPath(); pen.arc(px, py, 2.4 * k, 0, 6.283); pen.fill();
     }
     bannerClock++;
   };
