@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 /* Classic and quiet: one column, italic serif for headings, Inter for reading, a single calm blue. */
-:root{color-scheme:dark;--bg:light-dark(#ffffff,#0b0b0c);--card:light-dark(#f6f6f7,#151517);--line:light-dark(#e6e6e9,#232326);--ink:light-dark(#111113,#f1f1f2);--mute:light-dark(#66666e,#8e8e96);--blue:light-dark(#2556d9,#5b8cff)}
+:root{color-scheme:dark;--bg:light-dark(#ffffff,#0b0b0c);--card:light-dark(#f6f6f7,#151517);--line:light-dark(#e6e6e9,#232326);--ink:light-dark(#111113,#f1f1f2);--mute:light-dark(#66666e,#8e8e96);--blue:light-dark(#15803d,#4ade80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:32px}
@@ -38,12 +38,12 @@ section.col{padding-top:80px}
 
 <style>
 .top{padding-top:40px}
-.banner{position:relative;height:clamp(160px,28vw,260px);border-radius:16px;overflow:hidden;background:#07112a;border:1px solid var(--line)}
+.banner{position:relative;height:clamp(160px,28vw,260px);border-radius:16px;overflow:hidden;background:#0f0f11;border:1px solid var(--line)}
 .banner canvas{position:absolute;inset:0;width:100%;height:100%}
-.banner span{position:absolute;right:14px;top:12px;font-size:12px;color:#9fb6ee;background:rgba(7,17,42,.7);padding:3px 10px;border-radius:999px}
+.banner span{position:absolute;right:14px;top:12px;font-size:12px;color:#a1a1aa;background:rgba(15,15,17,.75);padding:3px 10px;border-radius:999px}
 .top .idrow{margin-top:-48px;padding-left:20px;align-items:flex-start;position:relative;z-index:1}
 .top .avail{margin-top:58px}
-.top .face{width:96px;height:96px;font-size:42px;border:4px solid var(--bg);background:#121a33;color:#fff}
+.top .face{width:96px;height:96px;font-size:42px;border:4px solid var(--bg);background:#1c1c20;color:#fff}
 .top .who{flex-direction:column;align-items:flex-start;gap:14px}
 @media(max-width:560px){.top .idrow{padding-left:8px}.top .avail{position:absolute;right:0;top:56px;margin:0;font-size:13px}.top .face{width:80px;height:80px;font-size:34px}}
 .idrow{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -53,7 +53,9 @@ section.col{padding-top:80px}
 .who h1{font-size:clamp(36px,6vw,46px)}
 .who p{margin:2px 0 0;color:var(--mute)}
 .tagline{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;white-space:nowrap;margin-top:8px!important;font-size:clamp(13px,3.4vw,20px)}
-.tagline b{color:var(--ink);font-weight:500;transition:opacity .3s}
+.tagline b{color:var(--ink);font-weight:500;display:inline-flex;align-items:center}
+.tagline b::after{content:"";width:2px;height:1.05em;margin-left:3px;background:var(--blue);animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
 .tagline em{font-style:normal;color:var(--ink);font-weight:500}
 @media(max-width:400px){.tagline{gap:6px}}
 .avail{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
@@ -248,7 +250,7 @@ dialog.panel::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
 .heat .mo{font-size:11.5px;color:var(--mute);grid-row:1;white-space:nowrap}
 .heat .dw{font-size:10.5px;color:var(--mute);grid-column:1;line-height:11px}
 .heat b{border-radius:50%;display:grid;place-items:center;font:700 7px Inter,sans-serif;color:#fff}
-.l0{background:var(--line)}.l1{background:#1d3a8a}.l2{background:#2556d9}.l3{background:#3f78f0}.l4{background:#7fa8ff}
+.l0{background:var(--line)}.l1{background:#14532d}.l2{background:#15803d}.l3{background:#22c55e}.l4{background:#86efac}
 .keyrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--mute)}
 .keyrow .lv{display:flex;align-items:center;gap:4px}
 .keyrow .lv i{width:10px;height:10px;border-radius:50%}
@@ -554,14 +556,19 @@ section.talk{text-align:center;padding-top:110px}
 
   const stillMode = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // the outlined word under the name cycles through roles
+  // the role word types itself out, waits, then backspaces into the next one
   const roleList = ['Data Engineer', 'Pipeline Builder', 'Python Developer', 'ML Builder'];
   const roleBox = document.getElementById('roleWord');
-  let roleSpot = 0;
-  if (!stillMode) setInterval(() => {
-    roleBox.style.opacity = 0;
-    setTimeout(() => { roleSpot = (roleSpot + 1) % roleList.length; roleBox.textContent = roleList[roleSpot]; roleBox.style.opacity = 1; }, 300);
-  }, 2600);
+  let roleSpot = 0, shown = roleList[0].length, erasing = false;
+  const typeTick = () => {
+    const word = roleList[roleSpot];
+    if (!erasing && shown === word.length) { erasing = true; return setTimeout(typeTick, 2200); }
+    if (erasing && shown === 0) { erasing = false; roleSpot = (roleSpot + 1) % roleList.length; return setTimeout(typeTick, 250); }
+    shown += erasing ? -1 : 1;
+    roleBox.textContent = roleList[roleSpot].slice(0, shown) || '\u200b';
+    setTimeout(typeTick, erasing ? 40 : 80);
+  };
+  if (!stillMode) setTimeout(typeTick, 2200);
   const fitCanvas = cv => { const box = cv.getBoundingClientRect(), px = devicePixelRatio || 1; cv.width = box.width * px; cv.height = box.height * px; const pen = cv.getContext('2d'); pen.setTransform(px, 0, 0, px, 0, 0); return [pen, box.width, box.height]; };
 
   // top banner: a market line drawn as dots, drifting slowly to the left
@@ -570,8 +577,10 @@ section.talk{text-align:center;padding-top:110px}
   const sizeBanner = () => { [bannerPen, bw, bh] = fitCanvas(bannerCv); };
   const paintBanner = () => {
     const gap = 7, pen = bannerPen;
-    pen.fillStyle = '#07112a'; pen.fillRect(0, 0, bw, bh);
-    for (let k = 0; k < 46; k++) { pen.fillStyle = 'rgba(255,255,255,.45)'; pen.fillRect((k * 131.7) % bw, (k * 37.3) % (bh * 0.38), 1.2, 1.2); }
+    pen.fillStyle = '#0f0f11'; pen.fillRect(0, 0, bw, bh);
+    pen.fillStyle = '#1d1d21';
+    for (let gx = 3; gx < bw; gx += gap) for (let gy = 3; gy < bh; gy += gap) pen.fillRect(gx, gy, 1, 1);
+    const ridgeAt = xx => { const u = xx / bw + drift; return bh * (0.56 - 0.17 * Math.sin(u * 5.1) - 0.09 * Math.sin(u * 13.7 + 1) - 0.05 * Math.sin(u * 31 + 2)); };
     for (let x = 0; x < bw; x += gap) {
       const u = x / bw + drift;
       const ridge = bh * (0.56 - 0.17 * Math.sin(u * 5.1) - 0.09 * Math.sin(u * 13.7 + 1) - 0.05 * Math.sin(u * 31 + 2));
@@ -579,10 +588,16 @@ section.talk{text-align:center;padding-top:110px}
         const below = y - ridge;
         if (below < -2) continue;
         const near = Math.max(0, 1 - below / (bh * 0.75));
-        pen.fillStyle = below < 6 ? '#dbe6ff' : near > 0.7 ? '#8fb0ff' : near > 0.4 ? '#3f78f0' : '#1d3a8a';
+        pen.fillStyle = below < 6 ? '#fafafa' : near > 0.7 ? '#a1a1aa' : near > 0.4 ? '#52525b' : '#2a2a30';
         pen.beginPath(); pen.arc(x + gap / 2, y + gap / 2, 0.6 + 2.3 * near * near, 0, 6.283); pen.fill();
       }
     }
+    // the latest price glows green, like a live ticker
+    const liveX = bw * 0.86, liveY = ridgeAt(liveX);
+    pen.strokeStyle = 'rgba(74,222,128,.35)'; pen.setLineDash([2, 4]); pen.beginPath(); pen.moveTo(liveX, liveY); pen.lineTo(liveX, bh); pen.stroke(); pen.setLineDash([]);
+    const pulse = 6 + 4 * Math.abs(Math.sin(drift * 60));
+    pen.fillStyle = 'rgba(74,222,128,.18)'; pen.beginPath(); pen.arc(liveX, liveY, pulse + 6, 0, 6.283); pen.fill();
+    pen.fillStyle = '#4ade80'; pen.beginPath(); pen.arc(liveX, liveY, 4.5, 0, 6.283); pen.fill();
   };
 
   // footer art: a chip drawn in dots, with signals running out along its traces
@@ -616,7 +631,7 @@ section.talk{text-align:center;padding-top:110px}
   };
   const paintChip = () => {
     const pen = chipPen, core = chipCv._core, light = docRoot.dataset.theme === 'light';
-    const faint = light ? '#d9dce6' : '#1a1f2e', trace = light ? '#9db4ee' : '#24407f', body = light ? '#1d3a8a' : '#dbe6ff', hot = light ? '#2556d9' : '#8fb0ff';
+    const faint = light ? '#e4e4e7' : '#1c1c20', trace = light ? '#c4c4cc' : '#34343b', body = light ? '#27272a' : '#e4e4e7', hot = light ? '#16a34a' : '#4ade80';
     pen.clearRect(0, 0, cw, ch);
     pen.fillStyle = faint;
     for (let x = 4; x < cw; x += 10) for (let y = 4; y < ch; y += 10) pen.fillRect(x, y, 1.2, 1.2);
@@ -624,10 +639,10 @@ section.talk{text-align:center;padding-top:110px}
     traces.forEach(path => { for (let t = 0; t <= 1; t += 0.012) { const [x, y] = along(path, t); pen.fillRect(x - 1, y - 1, 2, 2); } });
     for (let x = core.x; x < core.x + core.w; x += 5) for (let y = core.y; y < ch; y += 5) {
       const rim = x < core.x + 10 || x > core.x + core.w - 12 || y < core.y + 10;
-      pen.fillStyle = rim ? body : (light ? '#5b7fd6' : '#3f78f0');
+      pen.fillStyle = rim ? body : (light ? '#a1a1aa' : '#52525b');
       pen.fillRect(x, y, rim ? 2.4 : 1.8, rim ? 2.4 : 1.8);
     }
-    pen.fillStyle = light ? '#ffffff' : '#07112a';
+    pen.fillStyle = light ? '#ffffff' : '#0b0b0c';
     pen.font = 'italic 34px "Instrument Serif", Georgia, serif'; pen.textAlign = 'center';
     pen.fillRect(cw / 2 - 34, core.y + core.h * 0.28, 68, 44);
     pen.fillStyle = body; pen.fillText('PK', cw / 2, core.y + core.h * 0.28 + 32);
