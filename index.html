@@ -40,7 +40,8 @@ section.col{padding-top:80px}
 .top{padding-top:40px}
 .banner{position:relative;height:clamp(160px,28vw,260px);border-radius:16px;overflow:hidden;background:#f4f5f4;border:1px solid var(--line)}
 .banner canvas{position:absolute;inset:0;width:100%;height:100%}
-.banner span{position:absolute;right:14px;top:12px;font-size:12px;color:#3f3f46;background:rgba(255,255,255,.85);border:1px solid #e4e4e7;padding:3px 10px;border-radius:999px}
+@media(max-width:600px){.banner span{display:none}}
+.banner span{position:absolute;right:14px;bottom:12px;font-size:12px;color:#3f3f46;background:rgba(255,255,255,.85);border:1px solid #e4e4e7;padding:3px 10px;border-radius:999px}
 .top .idrow{margin-top:-48px;padding-left:20px;align-items:flex-start;position:relative;z-index:1}
 .top .avail{margin-top:58px}
 .top .face{width:96px;height:96px;font-size:42px;border:4px solid var(--bg);background:#1c1c20;color:#fff}
@@ -66,7 +67,7 @@ section.col{padding-top:80px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 12px}
 </style>
 <header class="col top" id="home">
-  <div class="banner" aria-hidden="true"><canvas id="bannerArt"></canvas><span>ASX 200, drawn in dots</span></div>
+  <div class="banner" aria-hidden="true"><canvas id="bannerArt"></canvas><span>Records moving through a medallion pipeline</span></div>
   <div class="idrow">
     <div class="who">
       <!-- to use a photo: replace PK with <img src="prem.jpg" alt="Prem Kumar"> -->
@@ -571,50 +572,102 @@ section.talk{text-align:center;padding-top:110px}
   if (!stillMode) setTimeout(typeTick, 2200);
   const fitCanvas = cv => { const box = cv.getBoundingClientRect(), px = devicePixelRatio || 1; cv.width = box.width * px; cv.height = box.height * px; const pen = cv.getContext('2d'); pen.setTransform(px, 0, 0, px, 0, 0); return [pen, box.width, box.height]; };
 
-  // top banner: a market line drawn as dots, drifting slowly to the left
   const bannerCv = document.getElementById('bannerArt');
   let drift = 0, bannerPen, bw, bh;
   const sizeBanner = () => { [bannerPen, bw, bh] = fitCanvas(bannerCv); };
+  // banner: records flow from sources through bronze, silver and gold layers into a dashboard
+  const packets = [];
+  let bannerClock = 0;
+  const stageX = [0.09, 0.33, 0.55, 0.76, 0.92];
   const paintBanner = () => {
-    // a bright paper sky with three dotted market ridges drifting at different speeds
-    const pen = bannerPen;
+    const pen = bannerPen, k = Math.min(1, bw / 760);
     const sky = pen.createLinearGradient(0, 0, 0, bh);
-    sky.addColorStop(0, '#fbfbf9'); sky.addColorStop(1, '#eceff1');
+    sky.addColorStop(0, '#fbfbf9'); sky.addColorStop(1, '#eef0f1');
     pen.fillStyle = sky; pen.fillRect(0, 0, bw, bh);
     pen.strokeStyle = 'rgba(17,17,19,.05)'; pen.lineWidth = 1;
-    for (let gx = 0; gx < bw; gx += 28) { pen.beginPath(); pen.moveTo(gx + .5, 0); pen.lineTo(gx + .5, bh); pen.stroke(); }
-    for (let gy = 0; gy < bh; gy += 28) { pen.beginPath(); pen.moveTo(0, gy + .5); pen.lineTo(bw, gy + .5); pen.stroke(); }
-    const ridges = [
-      { speed: 0.35, base: 0.40, amp: [0.10, 0.05, 0.03], seed: 2.1, gap: 9, dot: 1.4, ink: '#cfd4d8' },
-      { speed: 0.6, base: 0.52, amp: [0.13, 0.06, 0.035], seed: 4.7, gap: 8, dot: 1.8, ink: '#9aa3ab' },
-      { speed: 1, base: 0.62, amp: [0.17, 0.09, 0.05], seed: 0, gap: 7, dot: 2.3, ink: '#18181b' }
-    ];
-    const heightAt = (rg, xx) => { const u = xx / bw + drift * rg.speed; return bh * (rg.base - rg.amp[0] * Math.sin(u * 5.1 + rg.seed) - rg.amp[1] * Math.sin(u * 13.7 + 1 + rg.seed) - rg.amp[2] * Math.sin(u * 31 + 2 + rg.seed)); };
-    ridges.forEach((rg, depth) => {
-      for (let x = 0; x < bw; x += rg.gap) {
-        const top = heightAt(rg, x);
-        for (let y = top; y < bh; y += rg.gap) {
-          const fadeDown = Math.max(0, 1 - (y - top) / (bh * 0.55));
-          if (fadeDown <= 0.02) break;
-          pen.globalAlpha = depth === 2 ? 0.25 + 0.75 * fadeDown : fadeDown;
-          pen.fillStyle = rg.ink;
-          pen.beginPath(); pen.arc(x + rg.gap / 2, y, rg.dot * (0.45 + 0.55 * fadeDown), 0, 6.283); pen.fill();
-        }
-      }
-    });
+    for (let gx = 0; gx < bw; gx += 24) { pen.beginPath(); pen.moveTo(gx + .5, 0); pen.lineTo(gx + .5, bh); pen.stroke(); }
+    for (let gy = 0; gy < bh; gy += 24) { pen.beginPath(); pen.moveTo(0, gy + .5); pen.lineTo(bw, gy + .5); pen.stroke(); }
+
+    const midY = bh * 0.45, boxW = 92 * k, boxH = bh * 0.44, srcW = 64 * k, srcH = 24 * k;
+    const sx = stageX.map(f => f * bw);
+    const srcY = [midY - bh * 0.22, midY, midY + bh * 0.22];
+    const box = (cx, cy, w, h, fill = '#fff') => {
+      pen.fillStyle = '#e2e4e7'; pen.beginPath(); pen.roundRect(cx - w / 2 + 3, cy - h / 2 + 4, w, h, 8 * k); pen.fill();
+      pen.fillStyle = fill; pen.strokeStyle = '#18181b'; pen.lineWidth = 1; pen.beginPath(); pen.roundRect(cx - w / 2, cy - h / 2, w, h, 8 * k); pen.fill(); pen.stroke();
+    };
+    const label = (word, x, y, size = 11, color = '#18181b', weight = 600) => { pen.fillStyle = color; pen.font = `${weight} ${size * Math.max(.8, k)}px Inter, sans-serif`; pen.textAlign = 'center'; pen.fillText(word, x, y); };
+
+    // pipes between stages
+    pen.strokeStyle = '#c9ccd1'; pen.lineWidth = 1.2;
+    srcY.forEach(y => { pen.beginPath(); pen.moveTo(sx[0] + srcW / 2, y); pen.bezierCurveTo(sx[0] + srcW, y, sx[1] - boxW, midY, sx[1] - boxW / 2, midY); pen.stroke(); });
+    for (let i = 1; i < 4; i++) { pen.beginPath(); pen.moveTo(sx[i] + boxW / 2, midY); pen.lineTo(sx[i + 1] - (i === 3 ? 34 * k : boxW / 2), midY); pen.stroke(); }
+
+    // sources
+    ['API', 'Kafka', 'Files'].forEach((name, i) => { box(sx[0], srcY[i], srcW, srcH); label(name, sx[0], srcY[i] + 4 * k, 10.5); });
+
+    // bronze: raw records, scattered
+    box(sx[1], midY, boxW, boxH);
+    label('Bronze', sx[1], midY - boxH / 2 - 8 * k, 11, '#8a5a2b'); label('raw', sx[1], midY + boxH / 2 + 15 * k, 9.5, '#71717a', 500);
+    pen.fillStyle = '#a16207';
+    for (let n = 0; n < 34; n++) { const jx = Math.sin(n * 12.9 + bannerClock * 0.02) * 0.5 + 0.5, jy = Math.cos(n * 7.3 + bannerClock * 0.015) * 0.5 + 0.5; pen.globalAlpha = 0.55; pen.beginPath(); pen.arc(sx[1] - boxW / 2 + 10 * k + jx * (boxW - 20 * k), midY - boxH / 2 + 10 * k + jy * (boxH - 20 * k), 2.2 * k, 0, 6.283); pen.fill(); }
     pen.globalAlpha = 1;
-    // a crisp line traces the front ridge, like the close price
-    const front = ridges[2];
-    pen.strokeStyle = '#18181b'; pen.lineWidth = 1.6; pen.beginPath();
-    for (let x = 0; x <= bw; x += 4) { const y = heightAt(front, x) - 5; x ? pen.lineTo(x, y) : pen.moveTo(x, y); }
+
+    // quality gate between bronze and silver
+    const gateX = (sx[1] + sx[2]) / 2;
+    pen.strokeStyle = '#18181b'; pen.setLineDash([3, 3]); pen.beginPath(); pen.moveTo(gateX, midY - boxH * 0.42); pen.lineTo(gateX, midY + boxH * 0.42); pen.stroke(); pen.setLineDash([]);
+    label('checks', gateX, midY - boxH * 0.42 - 7 * k, 9.5, '#16a34a');
+
+    // silver: clean records, in order
+    box(sx[2], midY, boxW, boxH);
+    label('Silver', sx[2], midY - boxH / 2 - 8 * k, 11, '#52525b'); label('cleaned', sx[2], midY + boxH / 2 + 15 * k, 9.5, '#71717a', 500);
+    pen.fillStyle = '#71717a';
+    const cols = 6, rows = 5;
+    for (let c = 0; c < cols; c++) for (let r = 0; r < rows; r++) pen.fillRect(sx[2] - boxW / 2 + 14 * k + c * (boxW - 28 * k) / (cols - 1) - 2.5 * k, midY - boxH / 2 + 14 * k + r * (boxH - 28 * k) / (rows - 1) - 2.5 * k, 5 * k, 5 * k);
+
+    // gold: modelled tables, as bars that breathe
+    box(sx[3], midY, boxW, boxH);
+    label('Gold', sx[3], midY - boxH / 2 - 8 * k, 11, '#a16207'); label('modelled', sx[3], midY + boxH / 2 + 15 * k, 9.5, '#71717a', 500);
+    for (let bIdx = 0; bIdx < 5; bIdx++) {
+      const hgt = (0.35 + 0.5 * (0.5 + 0.5 * Math.sin(bannerClock * 0.02 + bIdx * 1.3))) * (boxH - 26 * k);
+      pen.fillStyle = bIdx === 4 ? '#ca8a04' : '#d6a940';
+      pen.fillRect(sx[3] - boxW / 2 + 13 * k + bIdx * (boxW - 26 * k) / 5, midY + boxH / 2 - 12 * k - hgt, (boxW - 26 * k) / 5 - 4 * k, hgt);
+    }
+
+    // dashboard: a small live chart
+    const dashW = 68 * k, dashH = boxH * 0.8;
+    box(sx[4], midY, dashW, dashH);
+    label('Dashboard', sx[4], midY - dashH / 2 - 8 * k, 10.5);
+    pen.strokeStyle = '#16a34a'; pen.lineWidth = 1.6; pen.beginPath();
+    for (let i = 0; i <= 12; i++) { const px = sx[4] - dashW / 2 + 8 * k + i * (dashW - 16 * k) / 12, py = midY + dashH * 0.25 - i * dashH * 0.03 - 6 * k * Math.sin(i * 0.9 + bannerClock * 0.03); i ? pen.lineTo(px, py) : pen.moveTo(px, py); }
     pen.stroke();
-    // the latest price glows green, like a live ticker
-    const liveX = bw * 0.84, liveY = heightAt(front, liveX) - 5;
-    pen.strokeStyle = 'rgba(22,163,74,.5)'; pen.setLineDash([3, 4]); pen.beginPath(); pen.moveTo(liveX, liveY); pen.lineTo(liveX, bh); pen.stroke(); pen.setLineDash([]);
-    const pulse = 7 + 5 * Math.abs(Math.sin(drift * 60));
-    pen.fillStyle = 'rgba(34,197,94,.2)'; pen.beginPath(); pen.arc(liveX, liveY, pulse + 5, 0, 6.283); pen.fill();
-    pen.fillStyle = '#16a34a'; pen.beginPath(); pen.arc(liveX, liveY, 5, 0, 6.283); pen.fill();
-    pen.strokeStyle = '#fff'; pen.lineWidth = 2; pen.stroke();
+
+    // records travelling through the pipeline
+    if (bannerClock % 6 === 0) packets.push({ lane: (bannerClock / 6) % 3, t: 0, bad: Math.random() < 0.12 });
+    const pointAt = (pk) => {
+      const t = pk.t, y0 = srcY[pk.lane];
+      if (t < 0.25) { const u = t / 0.25, x1 = sx[0] + srcW / 2, x2 = sx[1] - boxW / 2; return [x1 + (x2 - x1) * u, y0 + (midY - y0) * (u * u * (3 - 2 * u))]; }
+      const legs = [[sx[1], sx[2]], [sx[2], sx[3]], [sx[3], sx[4]]];
+      const leg = Math.min(2, Math.floor((t - 0.25) / 0.25)), u = ((t - 0.25) % 0.25) / 0.25;
+      return [legs[leg][0] + (legs[leg][1] - legs[leg][0]) * u, midY + Math.sin(u * 6.283 + pk.lane) * 3 * k];
+    };
+    for (let i = packets.length - 1; i >= 0; i--) {
+      const pk = packets[i];
+      pk.t += 0.0045;
+      const [px, py] = pointAt(pk);
+      if (pk.bad && px >= gateX) { pk.drop = (pk.drop || 0) + 1; }
+      if (pk.drop) {
+        pen.globalAlpha = Math.max(0, 1 - pk.drop / 30); pen.fillStyle = '#dc2626';
+        pen.beginPath(); pen.arc(gateX, py + pk.drop * 1.4, 3 * k, 0, 6.283); pen.fill(); pen.globalAlpha = 1;
+        if (pk.drop > 30) packets.splice(i, 1);
+        continue;
+      }
+      if (pk.t >= 0.99) { packets.splice(i, 1); continue; }
+      const insideBox = [sx[1], sx[2], sx[3]].some(cx => Math.abs(px - cx) < boxW / 2);
+      if (insideBox) continue;
+      pen.fillStyle = px > gateX ? '#16a34a' : '#18181b';
+      pen.beginPath(); pen.arc(px, py, 3 * k, 0, 6.283); pen.fill();
+    }
+    bannerClock++;
   };
 
   // footer art: a chip drawn in dots, with signals running out along its traces
@@ -679,7 +732,7 @@ section.talk{text-align:center;padding-top:110px}
   if (!stillMode) {
     let lastBanner = 0;
     const loop = now => {
-      if (now - lastBanner > 80) { drift += 0.0035; paintBanner(); lastBanner = now; }
+      if (now - lastBanner > 33) { paintBanner(); lastBanner = now; }
       pulseClock++; paintChip();
       requestAnimationFrame(loop);
     };
