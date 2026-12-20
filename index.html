@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prem Kumar, data engineer</title>
+<meta name="claude:search" content="A simple, classic personal portfolio for a data engineer. A banner of a stock market line drawn in moving dots, a dotted chip with running signals at the foot, and one calm centred column with italic serif headings, project cards with sketched covers, a work history, a GitHub contribution grid and a contact section, plus a floating icon dock with a light mode button. Also called a developer portfolio or resume site.">
+<meta name="description" content="Prem Kumar is a data engineer in Melbourne building pipelines, forecasting models and data products with Python, SQL, dbt, Airflow and GCP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* Classic and quiet: one column, italic serif for headings, Inter for reading, a single calm blue. */
+:root{color-scheme:dark;--bg:light-dark(#ffffff,#0b0b0c);--card:light-dark(#f6f6f7,#151517);--line:light-dark(#e6e6e9,#232326);--ink:light-dark(#111113,#f1f1f2);--mute:light-dark(#66666e,#8e8e96);--blue:light-dark(#2556d9,#5b8cff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:32px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;line-height:1.1;margin:0}
+h2{font-size:clamp(32px,4.6vw,40px)}
+p{margin:0 0 1em}
+a{color:inherit}
+.col{max-width:760px;margin:0 auto;padding:0 22px}
+section.col{padding-top:80px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font:500 15px Inter,sans-serif;cursor:pointer}
+.btn:hover{border-color:var(--mute)}
+.btn.main{background:#16a34a;border-color:#16a34a;color:#fff}
+.btn.main:hover{background:#15803d;border-color:#15803d}
+.ic{display:flex;flex-wrap:wrap;gap:2px;margin-left:-10px}
+.ic a{width:44px;height:44px;display:grid;place-items:center;border-radius:10px;color:var(--mute)}
+.ic a:hover{color:var(--ink)}
+.ic svg{width:21px;height:21px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-top:40px}
+.banner{position:relative;height:clamp(160px,28vw,260px);border-radius:16px;overflow:hidden;background:#07112a;border:1px solid var(--line)}
+.banner canvas{position:absolute;inset:0;width:100%;height:100%}
+.banner span{position:absolute;right:14px;top:12px;font-size:12px;color:#9fb6ee;background:rgba(7,17,42,.7);padding:3px 10px;border-radius:999px}
+.top .idrow{margin-top:-48px;padding-left:20px;align-items:flex-start;position:relative;z-index:1}
+.top .avail{margin-top:58px}
+.top .face{width:96px;height:96px;font-size:42px;border:4px solid var(--bg);background:#121a33;color:#fff}
+.top .who{flex-direction:column;align-items:flex-start;gap:14px}
+@media(max-width:560px){.top .idrow{padding-left:8px}.top .avail{position:absolute;right:0;top:56px;margin:0;font-size:13px}.top .face{width:80px;height:80px;font-size:34px}}
+.idrow{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.who{display:flex;align-items:center;gap:18px}
+.face{width:76px;height:76px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font:italic 34px "Instrument Serif",serif;flex:none;overflow:hidden}
+.face img{width:100%;height:100%;object-fit:cover}
+.who h1{font-size:clamp(36px,6vw,46px)}
+.who p{margin:2px 0 0;color:var(--mute)}
+.tagline{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;white-space:nowrap;margin-top:8px!important;font-size:clamp(13px,3.4vw,20px)}
+.tagline b{position:relative;color:var(--ink);font-weight:500;border:1px solid var(--blue);padding:1px 10px;transition:opacity .3s}
+.tagline b::before,.tagline b::after{content:"";position:absolute;width:5px;height:5px;background:var(--blue)}
+.tagline b::before{left:-3px;top:-3px}.tagline b::after{right:-3px;bottom:-3px}
+.tagline em{font-style:normal;color:var(--ink);font-weight:500}
+@media(max-width:400px){.tagline{gap:6px}.tagline b{padding:1px 7px}}
+.avail{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+.avail i{width:7px;height:7px;border-radius:50%;background:#22c55e}
+.intro{margin-top:34px}
+.intro p{color:var(--mute);font-size:16.5px;max-width:64ch}
+.intro b{color:var(--ink);font-weight:500}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 12px}
+</style>
+<header class="col top" id="home">
+  <div class="banner" aria-hidden="true"><canvas id="bannerArt"></canvas><span>ASX 200, drawn in dots</span></div>
+  <div class="idrow">
+    <div class="who">
+      <!-- to use a photo: replace PK with <img src="prem.jpg" alt="Prem Kumar"> -->
+      <div class="face">PK</div>
+      <div><h1>Prem Kumar</h1><p class="tagline"><span>I'm a</span><b id="roleWord">Data Engineer</b><span>&amp;</span><em>Analytics Engineer</em></p></div>
+    </div>
+    <span class="avail"><i></i>Open to work</span>
+  </div>
+  <div class="intro">
+    <p>I build data pipelines that <b>check their own results</b>, and turn the data into products people can use. I spent two years at <b>Tata Consultancy Services</b> as a data engineer and backend developer, and completed a <b>Master of Data Science at Monash University</b>.</p>
+    <p>I have full working rights in Australia and can start immediately. I am now learning Databricks and Snowflake, and looking for a data engineering or analytics engineering role in Australia.</p>
+  </div>
+  <div class="acts">
+    <a class="btn main" href="#contact">Get in touch</a>
+    <a class="btn" href="PremKumar_Resume.pdf" target="_blank" rel="noopener">View resume</a>
+    <a class="btn" href="https://github.com/Prem270920" target="_blank" rel="noopener">View GitHub</a>
+  </div>
+  <nav class="ic" aria-label="Profiles">
+    <a href="https://github.com/Prem270920" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+    <a href="https://www.linkedin.com/in/prem-kumar-s-de" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.8v.1M12 16v-5.5M12 13c0-1.6 1-2.5 2.2-2.5S16 11.2 16 13v3"/></svg></a>
+    <a href="mailto:sathishpremkumar27@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+  </nav>
+</header>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tools span{padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:14.5px;color:var(--mute)}
+</style>
+<section class="col" id="stack">
+  <h2>Tech stack</h2>
+  <div class="tools" id="tools"></div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 28px;margin-top:26px}
+.cover{display:block;aspect-ratio:16/10;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fbfbfc}
+.cover svg{transition:transform .4s}a.cover:hover svg{transform:scale(1.03)}
+.cover svg{width:100%;height:100%;display:block}
+.ptop{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.ptop h3{font-size:28px}
+.ptop a{width:44px;height:44px;display:grid;place-items:center;color:var(--mute)}
+.ptop a:hover{color:var(--ink)}
+.card p{color:var(--mute);font-size:15px;margin:6px 0 14px}
+.pfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pfoot .used{font-size:13.5px;color:var(--mute)}
+.cover{position:relative}
+.cover img.swap,.pcover img.swap{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+button.cover{padding:0;width:100%;cursor:pointer;font:inherit}
+.peek{align-self:flex-start;margin-top:12px;background:none;border:0;padding:6px 0;min-height:36px;color:var(--ink);font:500 14.5px Inter,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
+.peek:hover{text-decoration-color:var(--ink)}
+.card{display:flex;flex-direction:column}.card .pfoot{margin-top:auto}
+dialog.panel{width:min(680px,calc(100% - 24px));max-height:calc(100% - 40px);padding:0;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink)}
+dialog.panel::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
+.pwrap{padding:22px 26px 28px;position:relative}
+.pclose{position:sticky;top:0;float:right;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer;z-index:2}
+.pcover{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin:8px 0 18px;clear:both}
+.pcover svg{width:100%;height:100%;display:block}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.phead h3{font-size:30px}
+.pdate{color:var(--mute);font-size:14px;margin:4px 0 0}
+.panel .cats{margin:12px 0 14px}
+.panel p{color:var(--mute);font-size:15.5px}
+.panel h4{font:600 14px Inter,sans-serif;margin:18px 0 6px}
+.panel ul{margin:0;padding-left:20px;color:var(--mute);font-size:15.5px}
+.panel ul li{padding-bottom:4px}
+.panel .shot{display:block;width:100%;border-radius:10px;border:1px solid var(--line);margin:12px 0}
+.pstack{font-size:14px!important;margin-top:14px}
+.plinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.pnote{font-size:13.5px!important;margin-top:12px}
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.cats span{font-size:12.5px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.state{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:500;padding:2px 10px;border-radius:999px;border:1px solid var(--line)}
+.state i{width:6px;height:6px;border-radius:50%}
+.state.ok i{background:#22c55e}.state.wip i{background:#f59e0b}
+@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="col" id="projects">
+  <h2>Projects</h2>
+  <div class="grid" id="projGrid"></div>
+  <dialog class="panel" id="projPanel" aria-label="Project details"><div class="pwrap"><button class="pclose" id="panelClose" type="button" aria-label="Close details">×</button><div id="panelBody"></div></div></dialog>
+</section>
+
+<style>
+.jtop{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.jtop strong{font-weight:600}
+.jtop span{color:var(--mute);font-size:14px}
+</style>
+<style>
+.wins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:26px 0 30px}
+.wins div{padding:16px 16px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.wins strong{display:block;font:italic clamp(25px,3vw,34px)/1.05 "Instrument Serif",Georgia,serif;font-weight:400;white-space:nowrap}
+.wins span{display:block;font-size:13px;color:var(--mute);margin-top:6px;line-height:1.4}
+.roles{border-top:1px solid var(--line)}
+.role{display:grid;grid-template-columns:48px minmax(0,1fr);gap:18px;padding:22px 0;border-bottom:1px solid var(--line)}
+.mono{align-self:start;width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font:600 13px Inter,sans-serif;letter-spacing:.02em}
+.mono.uni{font:italic 24px "Instrument Serif",serif}
+.rtop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.rtop h3{font:600 17px Inter,sans-serif;font-style:normal}
+.rtop time{font-size:13.5px;color:var(--mute)}
+.rorg{color:var(--mute);font-size:14.5px;margin:2px 0 8px}
+.rbody>p:not(.rorg){color:var(--mute);font-size:15px;margin:0}
+.rtags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.rtags span{font-size:12.5px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.awhead{margin-top:56px}
+.awards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.award{padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.place{font:italic 56px/1 "Instrument Serif",Georgia,serif;margin-bottom:14px;display:flex;align-items:baseline;gap:8px}
+.place sup{font-size:24px;vertical-align:top;margin-left:-6px}
+.place small{font:500 13px Inter,sans-serif;font-style:normal;color:var(--mute)}
+.award h3{font:600 16px Inter,sans-serif;font-style:normal}
+.award p{color:var(--mute);font-size:14.5px;margin:0}
+.award .rorg{margin:2px 0 10px}
+@media(max-width:640px){.wins{grid-template-columns:repeat(2,minmax(0,1fr))}.awards{grid-template-columns:minmax(0,1fr)}.role{grid-template-columns:40px minmax(0,1fr);gap:14px}.mono{width:40px;height:40px;font-size:11.5px}}
+</style>
+<section class="col" id="experience">
+  <h2>Experience</h2>
+  <div class="wins">
+    <div><strong>10 to 15%</strong><span>lower BigQuery query costs</span></div>
+    <div><strong>40%</strong><span>fewer manual pipeline reruns</span></div>
+    <div><strong>15%</strong><span>faster data retrieval</span></div>
+    <div><strong>2 years</strong><span>client delivery at TCS</span></div>
+  </div>
+  <div class="roles">
+    <article class="role">
+      <div class="mono">TCS</div>
+      <div class="rbody">
+        <div class="rtop"><h3>Backend Developer</h3><time>Aug 2023 to Aug 2024</time></div>
+        <p class="rorg">Tata Consultancy Services, Delta Airlines project, Chennai</p>
+        <p>High availability Python and Django services for critical flight operations. Cut data retrieval latency by 15%.</p>
+        <div class="rtags"><span>Python</span><span>Django</span><span>REST APIs</span></div>
+      </div>
+    </article>
+    <article class="role">
+      <div class="mono">TCS</div>
+      <div class="rbody">
+        <div class="rtop"><h3>Data Engineer, Google Cloud</h3><time>Jul 2022 to Aug 2023</time></div>
+        <p class="rorg">Tata Consultancy Services, Chennai</p>
+        <p>Redesigned BigQuery and Dataflow pipelines, automated ingestion, built in quality checks and coached junior engineers.</p>
+        <div class="rtags"><span>BigQuery</span><span>Dataflow</span><span>SQL</span><span>Data quality</span></div>
+      </div>
+    </article>
+    <article class="role">
+      <div class="mono uni">M</div>
+      <div class="rbody">
+        <div class="rtop"><h3>Master of Data Science</h3><time>Mar 2025 to Dec 2026</time></div>
+        <p class="rorg">Monash University, Clayton</p>
+        <p>Big data processing, machine learning and data visualisation.</p>
+      </div>
+    </article>
+  </div>
+
+  <h2 class="awhead">Achievements</h2>
+  <div class="awards">
+    <article class="award">
+      <div class="place">2<sup>nd</sup></div>
+      <h3>Inter University Datathon</h3>
+      <p class="rorg">Beijing Multi Site Air Quality, Team Epoch Drift, Sep 2026</p>
+      <p>2nd on the private leaderboard, scored on the held out 70% of the data.</p>
+    </article>
+    <article class="award">
+      <div class="place">1<sup>st</sup><small>in track, 3rd overall</small></div>
+      <h3>Forward: AI in Business Hackathon</h3>
+      <p class="rorg">Melbourne, Sep 2026</p>
+      <p>A payroll compliance auditor built in 48 hours. I owned the AI layer: ATO guidance retrieval, a two model LLM cascade and an agentic investigator.</p>
+    </article>
+  </div>
+</section>
+
+<style>
+.ghtop{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.ghtop p{margin:4px 0 0;color:var(--mute)}
+.ghtop a{min-height:44px;display:inline-flex;align-items:center;font-weight:500;text-decoration:none}
+.tally{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:24px 0 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tally div{padding:14px 16px;border-left:1px solid var(--line)}
+.tally div:first-child{border-left:0;padding-left:0}
+.tally span{font-size:13px;color:var(--mute)}
+.tally strong{display:block;font-size:24px;font-weight:600;line-height:1.35}
+.tally small{font-size:13px;font-weight:400;color:var(--mute);margin-left:4px}
+.heatwrap{overflow-x:auto;padding-bottom:6px}
+.heat{display:grid;grid-template-columns:28px repeat(var(--wk),11px);grid-template-rows:18px repeat(7,11px);gap:2px;width:max-content}
+.heat .mo{font-size:11.5px;color:var(--mute);grid-row:1;white-space:nowrap}
+.heat .dw{font-size:10.5px;color:var(--mute);grid-column:1;line-height:11px}
+.heat b{border-radius:50%;display:grid;place-items:center;font:700 7px Inter,sans-serif;color:#fff}
+.l0{background:var(--line)}.l1{background:#1d3a8a}.l2{background:#2556d9}.l3{background:#3f78f0}.l4{background:#7fa8ff}
+.keyrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--mute)}
+.keyrow .lv{display:flex;align-items:center;gap:4px}
+.keyrow .lv i{width:10px;height:10px;border-radius:50%}
+@media(max-width:560px){.tally{grid-template-columns:repeat(2,minmax(0,1fr))}.tally div:nth-child(3){border-left:0;padding-left:0}.tally div:nth-child(n+3){border-top:1px solid var(--line)}}
+</style>
+<section class="col" id="github">
+  <div class="ghtop">
+    <div><h2>GitHub activity</h2><p>A year of work on Prem270920</p></div>
+    <a href="https://github.com/Prem270920" target="_blank" rel="noopener">View profile ↗</a>
+  </div>
+  <div class="tally">
+    <div><span>Longest streak</span><strong id="tStreak">·</strong></div>
+    <div><span>Active days</span><strong id="tActive">·</strong></div>
+    <div><span>Busiest day</span><strong id="tPeak">·</strong></div>
+    <div><span>Total contributions</span><strong id="tTotal">·</strong></div>
+  </div>
+  <div class="heatwrap"><div class="heat" id="heat"></div></div>
+  <div class="keyrow"><span id="heatNote">Loading from GitHub</span><span class="lv">Less <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> More</span></div>
+</section>
+
+<style>
+.quote{margin:80px 0 0;border:1px solid var(--line);border-radius:14px;padding:30px 32px}
+.quote blockquote{margin:0;font:italic clamp(20px,2.6vw,24px)/1.4 "Instrument Serif",serif;color:var(--mute);text-align:center}
+.quote cite{display:block;text-align:right;margin-top:12px;font-size:13.5px;color:var(--mute);font-style:normal}
+section.talk{text-align:center;padding-top:110px}
+.talk small{font-size:13px;color:var(--mute)}
+.talk h2{font-size:clamp(56px,11vw,96px);margin:8px 0 14px}
+.talk p{color:var(--mute);max-width:44ch;margin:0 auto 24px}
+.mail{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.chip{display:block;width:100%;height:clamp(200px,30vw,280px);margin-top:56px}
+.end{margin-top:0;padding:20px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13.5px;color:var(--mute)}
+.end nav{display:flex;gap:16px}
+</style>
+<style>
+.gym{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start;margin-top:24px;padding:26px 28px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.gym .yrs{font:italic 56px/1 "Instrument Serif",Georgia,serif;color:var(--blue)}
+.gym .yrs small{display:block;font:500 13px Inter,sans-serif;font-style:normal;color:var(--mute);margin-top:6px}
+.gym p{color:var(--mute);margin:0 0 16px}
+.gym .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.gym .tags span{padding:4px 12px;border:1px solid var(--line);border-radius:999px;font-size:13.5px;color:var(--mute)}
+@media(max-width:560px){.gym{grid-template-columns:minmax(0,1fr);padding:22px}}
+</style>
+<section class="col" id="training">
+  <h2>Off the keyboard</h2>
+  <div class="gym">
+    <div class="yrs">6 years<small>in fitness</small></div>
+    <div>
+      <p>Outside data, I have six years of experience in fitness. Ask me anything about the gym, and I am happy to help.</p>
+      <div class="tags"><span>Strength training</span><span>Workout plans</span><span>Good form</span><span>Staying consistent</span></div>
+      <a class="btn" href="mailto:sathishpremkumar27@gmail.com?subject=Gym%20question">Ask me a gym question</a>
+    </div>
+  </div>
+</section>
+
+<div class="col">
+  <figure class="quote">
+    <blockquote>So learn that you may full and faultless learning gain, then in obedience meet to lessons learnt remain.</blockquote>
+    <cite>Thirukkural 391, translated by G. U. Pope</cite>
+  </figure>
+</div>
+<section class="col talk" id="contact">
+  <small>Have a role in mind?</small>
+  <h2>Let's talk</h2>
+  <p>Graduate programs, junior roles and contract work are all welcome. Write to sathishpremkumar27@gmail.com and I will reply within a day.</p>
+  <div class="mail">
+    <a class="btn main" href="mailto:sathishpremkumar27@gmail.com">Email me</a>
+    <button class="btn" id="copyMail">Copy email</button>
+    <a class="btn" href="https://www.linkedin.com/in/prem-kumar-s-de" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+  <canvas class="chip" id="chipArt" aria-hidden="true"></canvas>
+  <div class="end">
+    <span>© 2026 Prem Kumar</span>
+    <nav><a href="https://github.com/Prem270920" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/prem-kumar-s-de" target="_blank" rel="noopener">LinkedIn</a></nav>
+  </div>
+</section>
+
+<style>
+.dock{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:4px;padding:6px;border-radius:16px;background:color-mix(in srgb,var(--card) 88%,transparent);border:1px solid var(--line);backdrop-filter:blur(12px)}
+.dock a,.dock button{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--mute);background:none;border:0;cursor:pointer}
+.dock a:hover,.dock button:hover{color:var(--ink);background:var(--line)}
+.dock a.on{color:var(--ink);background:var(--line)}
+.dock svg{width:20px;height:20px}
+.dock hr{width:1px;height:24px;border:0;background:var(--line);margin:0 2px}
+</style>
+<nav class="dock" aria-label="Sections">
+  <a href="#home" aria-label="Home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 10.5L12 4l8 6.5V20h-5v-6H9v6H4z"/></svg></a>
+  <a href="#projects" aria-label="Projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v1H3zM3 10h18l-1.5 9H4.5z"/></svg></a>
+  <a href="#experience" aria-label="Experience"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></a>
+  <a href="#github" aria-label="GitHub activity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 19V5M4 19h16M8 15v-3M12 15V8M16 15v-5"/></svg></a>
+  <a href="#contact" aria-label="Contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+  <hr>
+  <button id="modeBtn" aria-label="Switch to light mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
+</nav>
+
+<script>
+{
+  const docRoot = document.documentElement;
+
+  // light or dark, kept for the visitor when the browser allows it
+  const modeBtn = document.getElementById('modeBtn');
+  const applyLook = look => { docRoot.dataset.theme = look; modeBtn.setAttribute('aria-label', look === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'); };
+  let keptLook = null;
+  try { keptLook = localStorage.getItem('premLook'); } catch (e) {}
+  applyLook(keptLook || docRoot.dataset.theme || 'dark');
+  modeBtn.addEventListener('click', () => {
+    const swapped = docRoot.dataset.theme === 'dark' ? 'light' : 'dark';
+    applyLook(swapped);
+    try { localStorage.setItem('premLook', swapped); } catch (e) {}
+  });
+
+  document.getElementById('tools').innerHTML = ['Python', 'SQL', 'JavaScript', 'R', 'Bash', 'BigQuery', 'Dataflow', 'Apache Kafka', 'Apache Airflow', 'dbt', 'DuckDB', 'PostgreSQL', 'SQLAlchemy', 'Docker', 'GitHub Actions', 'FastAPI', 'Django', 'React', 'pandas', 'NumPy', 'scikit-learn', 'PyTorch', 'LightGBM', 'XGBoost', 'statsmodels', 'LLMs and RAG', 'Streamlit']
+    .map(t => `<span>${t}</span>`).join('');
+
+  // quiet line sketches for the project covers
+  // project covers: light paper cards with ink charts built from each project's real results
+  const inkDark = '#1b1b1f', inkMid = '#6b6b75', inkLight = '#b9b9c2', wash = '#e4e4ea';
+  const txt = (x, y, words, size = 10, fill = inkMid, extra = '') => `<text x="${x}" y="${y}" font-family="Inter,sans-serif" font-size="${size}" fill="${fill}" ${extra}>${words}</text>`;
+  const sheet = (key, title, line) => `<defs><pattern id="gr${key}" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#ebebef" stroke-width="1"/></pattern>
+      <linearGradient id="fd${key}" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#dcdce3" stop-opacity=".75"/></linearGradient></defs>
+    <rect width="400" height="250" fill="#fbfbfc"/><rect width="400" height="250" fill="url(#gr${key})"/>
+    <text x="200" y="40" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-style="italic" font-size="25" fill="${inkDark}">${title}</text>
+    <text x="200" y="57" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="${inkMid}">${line}</text>`;
+  const fade = key => `<rect width="400" height="250" fill="url(#fd${key})" pointer-events="none"/>`;
+  const linePath = pts => 'M' + pts.map(p => p.map(v => v.toFixed(1)).join(' ')).join('L');
+  const card = (x, y, w, h) => `<rect x="${x + 4}" y="${y + 5}" width="${w}" height="${h}" rx="8" fill="${wash}"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#fff" stroke="${inkDark}" stroke-width="1"/>`;
+
+  // Investment Discovery Engine: history plus 30 day forecast range, and the model race result
+  const hist = [], fut = [];
+  for (let i = 0; i <= 30; i++) hist.push([40 + i * 4.6, 168 - 18 * Math.sin(i / 5) - i * 0.8 + 5 * Math.sin(i * 1.7)]);
+  const lastPt = hist[hist.length - 1];
+  for (let i = 0; i <= 10; i++) fut.push([lastPt[0] + i * 4.6, lastPt[1] - i * 1.3]);
+  const bandTop = fut.map(([x, y], i) => [x, y - i * 2.2]), bandLow = fut.map(([x, y], i) => [x, y + i * 2.2]).reverse();
+  const raceRows = [['ARIMA', 35, inkDark], ['GRU', 10, inkMid], ['Too close', 11, inkLight]];
+  const ideArt = sheet('i', 'Investment Discovery Engine', 'Risk grouped stocks and funds, with 30 day forecasts')
+    + card(28, 76, 214, 140) + card(258, 76, 116, 140)
+    + txt(40, 94, '30 day forecast', 9.5, inkDark, 'font-weight="600"')
+    + `<path d="${linePath([...bandTop, ...bandLow])}Z" fill="${wash}"/>`
+    + `<path d="${linePath(hist)}" fill="none" stroke="${inkDark}" stroke-width="1.6" stroke-linejoin="round"/>`
+    + `<path d="${linePath(fut)}" fill="none" stroke="${inkDark}" stroke-width="1.6" stroke-dasharray="4 3"/>`
+    + `<path d="M${lastPt[0].toFixed(1)} 104V200" stroke="${inkLight}" stroke-dasharray="2 3"/>` + txt(lastPt[0] - 12, 208, 'today', 8.5)
+    + txt(270, 94, 'Model race', 9.5, inkDark, 'font-weight="600"') + txt(270, 106, '56 unseen tests', 8)
+    + raceRows.map(([name, wins, col], k) => txt(270, 126 + k * 28, name, 8.5, inkDark) + `<rect x="270" y="${130 + k * 28}" width="${wins / 35 * 74}" height="8" rx="4" fill="${col}"/>` + txt(270 + wins / 35 * 74 + 5, 137 + k * 28, wins, 8.5, inkDark)).join('')
+    + fade('i');
+
+  // Options Market Maker: the stock crashes, the hedged book stays flat, premium jumps with fear
+  const stockPts = [], bookPts = [];
+  for (let i = 0; i <= 34; i++) {
+    const x = 40 + i * 5.8, drop = i < 13 ? 0 : Math.min(1, (i - 13) / 15);
+    stockPts.push([x, 112 + drop * 70 + 4 * Math.sin(i * 1.3)]);
+    bookPts.push([x, 150 + 2 * Math.sin(i * 0.9)]);
+  }
+  const ommArt = sheet('o', 'Options Market Maker', 'Delta hedging through a simulated crash')
+    + card(28, 76, 230, 140) + card(274, 76, 100, 140)
+    + txt(40, 94, 'Crisis run, 80% volatility', 9.5, inkDark, 'font-weight="600"')
+    + `<path d="${linePath(stockPts)}" fill="none" stroke="${inkMid}" stroke-width="1.4" stroke-linejoin="round"/>`
+    + `<path d="${linePath(bookPts)}" fill="none" stroke="${inkDark}" stroke-width="2.4"/>`
+    + txt(40, 130, 'Stock', 8.5) + txt(176, 204, 'fell 45%', 9.5, '#c0392b', 'font-weight="600"')
+    + txt(40, 170, 'Hedged book stays flat', 8.5, inkDark, 'font-weight="500"')
+    + txt(286, 94, 'Premium', 9.5, inkDark, 'font-weight="600"') + txt(286, 106, 'per option', 8)
+    + [['Calm', 3.6, '$3.60', inkLight], ['Crisis', 16.4, '$16.40', inkDark]].map(([name, val, lab, col], k) => {
+        const h = val / 16.4 * 70, x = 292 + k * 40;
+        return `<rect x="${x}" y="${196 - h}" width="24" height="${h}" rx="3" fill="${col}"/>` + txt(x + 12, 191 - h, lab, 8.5, inkDark, 'text-anchor="middle"') + txt(x + 12, 208, name, 8, inkMid, 'text-anchor="middle"');
+      }).join('')
+    + fade('o');
+
+  // PaperFlow: a dense paper becomes a clear map
+  const stepsMap = [['Problem', 200, 92], ['Method', 304, 92], ['Data', 200, 160], ['Results', 304, 160]];
+  const paperArt = sheet('p', 'PaperFlow', 'One research paper in, one clear flow map out')
+    + `<rect x="50" y="84" width="84" height="128" fill="${wash}"/><path d="M46 80h64l20 20v108H46z" fill="#fff" stroke="${inkDark}"/><path d="M110 80v20h20" fill="none" stroke="${inkDark}"/>`
+    + [112,122,132,142,152,162,172,182,192].map((y, n) => `<path d="M56 ${y}h${n % 4 === 3 ? 36 : 62}" stroke="${inkLight}" stroke-width="2.5" stroke-linecap="round"/>`).join('')
+    + `<path d="M140 144h22M156 139l6 5-6 5" fill="none" stroke="${inkDark}" stroke-width="1.4"/>`
+    + `<g stroke="${inkDark}" stroke-width="1.2" fill="none"><path d="M240 110h24M240 178h24M200 128v32M304 128v32"/></g>`
+    + stepsMap.map(([label, x, y], k) => `<rect x="${x - 36 + 3}" y="${y + 4}" width="76" height="34" rx="17" fill="${wash}"/><rect x="${x - 36}" y="${y}" width="76" height="34" rx="17" fill="${k === 3 ? inkDark : '#fff'}" stroke="${inkDark}"/>` + txt(x + 2, y + 21, label, 10.5, k === 3 ? '#fff' : inkDark, 'text-anchor="middle" font-weight="600"')).join('')
+    + fade('p');
+
+  // CryptoStream: one warehouse fed by a live lane and a daily lane
+  const flowBox = (x, y, w, label, dark) => card(x, y, w, 28) + (dark ? `<rect x="${x}" y="${y}" width="${w}" height="28" rx="8" fill="${inkDark}"/>` : '') + txt(x + w / 2, y + 18, label, 9.5, dark ? '#fff' : inkDark, 'text-anchor="middle" font-weight="600"');
+  const flowArrow = (x1, y1, x2, y2) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${inkDark}" stroke-width="1.2"/><path d="M${x2 - 5} ${y2 - 4}L${x2} ${y2}L${x2 - 5} ${y2 + 4}" fill="none" stroke="${inkDark}" stroke-width="1.2"/>`;
+  const dashPts = [];
+  for (let i = 0; i <= 14; i++) dashPts.push([298 + i * 4.4, 170 - 10 * Math.sin(i / 2.2) - i * 0.9]);
+  const cryptoArt = sheet('c', 'CryptoStream', 'Live and daily crypto data in one warehouse')
+    + flowBox(24, 129, 60, 'Crypto API')
+    + `<path d="M84 143H94V102H104M94 143V184H104" fill="none" stroke="${inkDark}" stroke-width="1.2"/>`
+    + txt(108, 84, 'Speed layer', 8) + flowBox(108, 88, 58, 'Kafka')
+    + txt(108, 166, 'Daily batch', 8) + flowBox(108, 170, 58, 'Airflow') + flowArrow(170, 184, 182, 184) + flowBox(186, 170, 50, 'dbt')
+    + `<path d="M170 102H262V129" fill="none" stroke="${inkDark}" stroke-width="1.2"/><path d="M240 184H262V157" fill="none" stroke="${inkDark}" stroke-width="1.2"/>`
+    + flowBox(236, 129, 64, 'DuckDB', 1) + flowArrow(304, 143, 316, 143)
+    + flowBox(320, 129, 60, 'Streamlit')
+    + txt(236, 120, 'warehouse', 8)
+    + fade('c');
+
+  const coverArt = { ide: ideArt, omm: ommArt, paper: paperArt, crypto: cryptoArt };
+  // every card stays short; the full story opens in one shared panel
+  const shelf = [
+    { key: 'ide', name: 'Investment Discovery Engine', card: 'A nightly pipeline that groups 56 stocks and funds by risk, tests its forecasts and answers questions with RAG.',
+      used: 'Python, SQL, FastAPI, React, Docker', state: 'ok', demo: 'https://discovery-engine-ommq.onrender.com', code: 'https://github.com/Prem270920/investment-discovery-engine',
+      cats: ['Data Engineering', 'Machine Learning', 'Web App'],
+      about: 'A website that helps new investors browse stocks and funds grouped by risk and explained in plain English. The live site only reads a database that a nightly job rebuilds, so it stays up even when the data source is down.',
+      points: ['Built a nightly GitHub Actions job that loads 56 assets, runs quality checks and 370+ tests, then redeploys.', 'Built a 6 stage batch pipeline as one atomic transaction, so failed runs roll back and never serve partial data.', 'Found the source silently revises about 13% of stored prices, then added a regression check for model results.', 'Clustered 56 assets into six risk groups with KMeans on volatility, Sharpe ratio, beta and dividend yield.', 'Added a RAG layer so an LLM answers questions with every claim traceable to a stored number.'],
+      shows: 'Reliable batch pipelines, automated testing, machine learning and full stack delivery.' },
+    { key: 'omm', name: 'Options Market Maker', card: 'A simulation of selling options and staying safe with delta hedging, tested in a calm market and a crash.',
+      used: 'Python, NumPy, SciPy', state: 'ok', code: 'https://github.com/Prem270920/option-market-maker',
+      cats: ['Quantitative Finance', 'Simulation'],
+      about: 'A market maker sells options, collects the premium and rebalances its hedge as the stock moves. I compared a calm market with a crisis to see if the hedge holds.',
+      points: ['Priced options and their Greeks with the Black Scholes model.', 'Simulated stock prices with Geometric Brownian Motion.', 'Rebalanced the hedge to keep the position delta neutral.', 'Premium rose from $3.60 at 15% volatility to $16.40 at 80% volatility.', 'In the crisis run the stock fell 45% and the hedged profit and loss stayed stable.'],
+      shows: 'Quantitative modelling, risk management and numerical Python.' },
+    { key: 'paper', name: 'PaperFlow', card: 'Turns a research paper into a clear flow map of its problem, method, data and results.',
+      used: 'Python, LLMs, graph layout', state: 'wip',
+      cats: ['AI', 'Visualisation'],
+      about: 'Dense research papers slow down learning. PaperFlow reads a paper and draws the whole thing as one flow map, so the method and results are clear at a glance.',
+      points: ['Upload a research paper.', 'Get a flow map of its problem, method, data and results.', 'Follow each step and how it links to the next.'],
+      shows: 'Applied LLMs, document understanding and visual design.', note: 'In progress. Code is coming to GitHub.' },
+    { key: 'crypto', name: 'CryptoStream', full: 'CryptoStream: Quantitative Lambda Architecture', date: 'Feb 2026', card: 'A Lambda architecture that serves live crypto prices and historical batch data from one warehouse.',
+      used: 'Kafka, Airflow, dbt, DuckDB', state: 'ok', code: 'https://github.com/Prem270920/crypto-stream',
+      stack: 'Python, Kafka, Airflow, dbt, DuckDB, Docker, Streamlit',
+      cats: ['Data Engineering', 'Streaming', 'Batch Processing'],
+      about: 'CryptoStream combines a real time streaming layer and a daily batch layer in one system. Kafka streams live crypto prices, while Airflow runs daily extraction jobs. dbt and DuckDB turn raw API payloads into clean, queryable tables, and a Streamlit dashboard shows both live and historical views.',
+      points: ['Built a Lambda architecture with Docker and Kafka, serving live prices and historical batches from one warehouse.', 'Orchestrated daily extraction with Airflow.', 'Used dbt and DuckDB to model raw API payloads into queryable tables.', 'Built a Streamlit dashboard for live and historical price views.'],
+      shows: 'Streaming pipelines, batch orchestration, data modelling with dbt, containerised services with Docker.',
+      diagram: 'images/cryptostream-architecture.png', shots: ['images/cryptostream-dashboard.png'],
+      note: 'Runs locally with Docker. See the README for setup.' }
+  ];
+  const coverOf = pj => {
+    // a real image saved in /images replaces the drawn cover; if the file is missing, the drawing stays
+    const photo = pj.diagram ? `<img class="swap" src="${pj.diagram}" alt="${pj.name} architecture diagram" onerror="this.remove()">` : '';
+    return `<svg viewBox="0 0 400 250" role="img" aria-label="${pj.name} cover">${coverArt[pj.key]}</svg>${photo}`;
+  };
+  const badge = pj => `<span class="state ${pj.state}"><i></i>${pj.state === 'ok' ? 'Working' : 'Building'}</span>`;
+  document.getElementById('projGrid').innerHTML = shelf.map((pj, k) => `<article class="card">
+      <button class="cover" type="button" data-open="${k}" aria-label="Show details for ${pj.name}">${coverOf(pj)}</button>
+      <div class="ptop"><h3>${pj.name}</h3></div>
+      <p>${pj.card}</p>
+      <div class="pfoot"><span class="used">${pj.used}</span>${badge(pj)}</div>
+      <button class="peek" type="button" data-open="${k}">View details</button>
+    </article>`).join('');
+
+  const panel = document.getElementById('projPanel');
+  const panelBody = document.getElementById('panelBody');
+  const openPanel = k => {
+    const pj = shelf[k];
+    const links = [pj.demo && `<a class="btn main" href="${pj.demo}" target="_blank" rel="noopener">Open live demo</a>`, pj.code && `<a class="btn" href="${pj.code}" target="_blank" rel="noopener">View code</a>`].filter(Boolean).join('');
+    panelBody.innerHTML = `<div class="pcover">${coverOf(pj)}</div>
+      <div class="phead"><h3>${pj.full || pj.name}</h3>${badge(pj)}</div>
+      ${pj.date ? `<p class="pdate">${pj.date}</p>` : ''}
+      <div class="cats">${pj.cats.map(c => `<span>${c}</span>`).join('')}</div>
+      <p>${pj.about}</p>
+      <h4>Key points</h4><ul>${pj.points.map(t => `<li>${t}</li>`).join('')}</ul>
+      <h4>What it shows</h4><p>${pj.shows}</p>
+      ${(pj.shots || []).map(src => `<img class="shot" src="${src}" alt="${pj.name} dashboard screenshot" onerror="this.remove()">`).join('')}
+      <p class="pstack">${pj.stack || pj.used}</p>
+      ${links ? `<div class="plinks">${links}</div>` : ''}
+      ${pj.note ? `<p class="pnote">${pj.note}</p>` : ''}`;
+    panel.showModal();
+    panel.scrollTop = 0;
+  };
+  document.getElementById('projGrid').addEventListener('click', ev => { const hit = ev.target.closest('[data-open]'); if (hit) openPanel(+hit.dataset.open); });
+  document.getElementById('panelClose').addEventListener('click', () => panel.close());
+  panel.addEventListener('click', ev => { if (ev.target === panel) panel.close(); });
+
+  // contribution grid: month and day labels, count inside each dot
+  const heat = document.getElementById('heat');
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const paintHeat = (days, live) => {
+    const lead = new Date(days[0].date + 'T00:00').getDay();
+    const weeks = Math.ceil((days.length + lead) / 7);
+    heat.style.setProperty('--wk', weeks);
+    let out = '<span></span>', seen = -1;
+    for (let w = 0; w < weeks; w++) {
+      const m = new Date(days[Math.max(0, w * 7 - lead)].date + 'T00:00').getMonth();
+      if (m !== seen) { out += `<span class="mo" style="grid-column:${w + 2}">${months[m]}</span>`; seen = m; }
+    }
+    ['', 'Mon', '', 'Wed', '', 'Fri', ''].forEach((d, r) => out += `<span class="dw" style="grid-row:${r + 2}">${d}</span>`);
+    days.forEach((d, n) => {
+      const slot = n + lead;
+      out += `<b class="l${live ? d.level : 0}" style="grid-column:${Math.floor(slot / 7) + 2};grid-row:${slot % 7 + 2}" title="${d.date}${live ? ': ' + d.count : ''}">${live && d.count ? Math.min(d.count, 99) : ''}</b>`;
+    });
+    heat.innerHTML = out;
+    heat.parentElement.scrollLeft = heat.parentElement.scrollWidth;
+  };
+  const blankYear = () => {
+    const list = [], now = new Date();
+    for (let k = 364; k >= 0; k--) { const d = new Date(now); d.setDate(d.getDate() - k); list.push({ date: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, count: 0, level: 0 }); }
+    return list;
+  };
+  fetch('https://github-contributions-api.jogruber.de/v4/Prem270920?y=last')
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(feed => {
+      const days = feed.contributions || [];
+      if (!days.length) throw new Error('empty');
+      let run = 0, best = 0, active = 0, peak = 0, total = 0;
+      days.forEach(d => { total += d.count; peak = Math.max(peak, d.count); if (d.count) { active++; run++; best = Math.max(best, run); } else run = 0; });
+      document.getElementById('tStreak').innerHTML = `${best}<small>days</small>`;
+      document.getElementById('tActive').textContent = active;
+      document.getElementById('tPeak').textContent = peak;
+      document.getElementById('tTotal').textContent = total;
+      document.getElementById('heatNote').textContent = 'Live from GitHub';
+      paintHeat(days, true);
+    })
+    .catch(() => {
+      document.getElementById('heatNote').textContent = 'Live counts show once the site is online';
+      paintHeat(blankYear(), false);
+    });
+
+  const stillMode = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // the outlined word under the name cycles through roles
+  const roleList = ['Data Engineer', 'Pipeline Builder', 'Python Developer', 'ML Builder'];
+  const roleBox = document.getElementById('roleWord');
+  let roleSpot = 0;
+  if (!stillMode) setInterval(() => {
+    roleBox.style.opacity = 0;
+    setTimeout(() => { roleSpot = (roleSpot + 1) % roleList.length; roleBox.textContent = roleList[roleSpot]; roleBox.style.opacity = 1; }, 300);
+  }, 2600);
+  const fitCanvas = cv => { const box = cv.getBoundingClientRect(), px = devicePixelRatio || 1; cv.width = box.width * px; cv.height = box.height * px; const pen = cv.getContext('2d'); pen.setTransform(px, 0, 0, px, 0, 0); return [pen, box.width, box.height]; };
+
+  // top banner: a market line drawn as dots, drifting slowly to the left
+  const bannerCv = document.getElementById('bannerArt');
+  let drift = 0, bannerPen, bw, bh;
+  const sizeBanner = () => { [bannerPen, bw, bh] = fitCanvas(bannerCv); };
+  const paintBanner = () => {
+    const gap = 7, pen = bannerPen;
+    pen.fillStyle = '#07112a'; pen.fillRect(0, 0, bw, bh);
+    for (let k = 0; k < 46; k++) { pen.fillStyle = 'rgba(255,255,255,.45)'; pen.fillRect((k * 131.7) % bw, (k * 37.3) % (bh * 0.38), 1.2, 1.2); }
+    for (let x = 0; x < bw; x += gap) {
+      const u = x / bw + drift;
+      const ridge = bh * (0.56 - 0.17 * Math.sin(u * 5.1) - 0.09 * Math.sin(u * 13.7 + 1) - 0.05 * Math.sin(u * 31 + 2));
+      for (let y = 0; y < bh; y += gap) {
+        const below = y - ridge;
+        if (below < -2) continue;
+        const near = Math.max(0, 1 - below / (bh * 0.75));
+        pen.fillStyle = below < 6 ? '#dbe6ff' : near > 0.7 ? '#8fb0ff' : near > 0.4 ? '#3f78f0' : '#1d3a8a';
+        pen.beginPath(); pen.arc(x + gap / 2, y + gap / 2, 0.6 + 2.3 * near * near, 0, 6.283); pen.fill();
+      }
+    }
+  };
+
+  // footer art: a chip drawn in dots, with signals running out along its traces
+  const chipCv = document.getElementById('chipArt');
+  let chipPen, cw, ch, traces = [], pulseClock = 0;
+  const buildChip = () => {
+    [chipPen, cw, ch] = fitCanvas(chipCv);
+    const core = { w: Math.min(240, cw * 0.42), h: ch * 0.62 };
+    core.x = (cw - core.w) / 2; core.y = ch - core.h;
+    traces = [];
+    const pins = Math.floor(core.w / 22);
+    for (let k = 0; k < pins; k++) {
+      const px = core.x + 14 + k * ((core.w - 28) / (pins - 1));
+      const rise = 16 + ((k * 37) % 5) * 12;
+      const side = px < cw / 2 ? -1 : 1;
+      const endX = side < 0 ? 10 + (k * 23) % 40 : cw - 10 - (k * 29) % 40;
+      traces.push([[px, core.y], [px, core.y - rise], [endX, core.y - rise]]);
+    }
+    for (let k = 0; k < 3; k++) {
+      const py = core.y + 18 + k * 22;
+      traces.push([[core.x, py], [12, py]], [[core.x + core.w, py], [cw - 12, py]]);
+    }
+    chipCv._core = core;
+  };
+  const along = (path, t) => {
+    const segs = []; let total = 0;
+    for (let i = 1; i < path.length; i++) { const len = Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]); segs.push(len); total += len; }
+    let want = t * total;
+    for (let i = 0; i < segs.length; i++) { if (want <= segs[i]) { const f = want / segs[i]; return [path[i][0] + (path[i + 1][0] - path[i][0]) * f, path[i][1] + (path[i + 1][1] - path[i][1]) * f]; } want -= segs[i]; }
+    return path[path.length - 1];
+  };
+  const paintChip = () => {
+    const pen = chipPen, core = chipCv._core, light = docRoot.dataset.theme === 'light';
+    const faint = light ? '#d9dce6' : '#1a1f2e', trace = light ? '#9db4ee' : '#24407f', body = light ? '#1d3a8a' : '#dbe6ff', hot = light ? '#2556d9' : '#8fb0ff';
+    pen.clearRect(0, 0, cw, ch);
+    pen.fillStyle = faint;
+    for (let x = 4; x < cw; x += 10) for (let y = 4; y < ch; y += 10) pen.fillRect(x, y, 1.2, 1.2);
+    pen.fillStyle = trace;
+    traces.forEach(path => { for (let t = 0; t <= 1; t += 0.012) { const [x, y] = along(path, t); pen.fillRect(x - 1, y - 1, 2, 2); } });
+    for (let x = core.x; x < core.x + core.w; x += 5) for (let y = core.y; y < ch; y += 5) {
+      const rim = x < core.x + 10 || x > core.x + core.w - 12 || y < core.y + 10;
+      pen.fillStyle = rim ? body : (light ? '#5b7fd6' : '#3f78f0');
+      pen.fillRect(x, y, rim ? 2.4 : 1.8, rim ? 2.4 : 1.8);
+    }
+    pen.fillStyle = light ? '#ffffff' : '#07112a';
+    pen.font = 'italic 34px "Instrument Serif", Georgia, serif'; pen.textAlign = 'center';
+    pen.fillRect(cw / 2 - 34, core.y + core.h * 0.28, 68, 44);
+    pen.fillStyle = body; pen.fillText('PK', cw / 2, core.y + core.h * 0.28 + 32);
+    pen.fillStyle = hot;
+    traces.forEach((path, k) => {
+      const t = ((pulseClock * 0.004 + k * 0.137) % 1);
+      for (let tail = 0; tail < 5; tail++) { const [x, y] = along(path, Math.max(0, t - tail * 0.012)); pen.globalAlpha = 1 - tail * 0.18; pen.fillRect(x - 1.6, y - 1.6, 3.2, 3.2); }
+    });
+    pen.globalAlpha = 1;
+  };
+
+  const resetArt = () => { sizeBanner(); buildChip(); paintBanner(); paintChip(); };
+  resetArt();
+  const artWatch = new ResizeObserver(resetArt);
+  artWatch.observe(document.body);
+  modeBtn.addEventListener('click', () => paintChip());
+  if (!stillMode) {
+    let lastBanner = 0;
+    const loop = now => {
+      if (now - lastBanner > 80) { drift += 0.0035; paintBanner(); lastBanner = now; }
+      pulseClock++; paintChip();
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }
+
+  const copyBtn = document.getElementById('copyMail');
+  copyBtn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('sathishpremkumar27@gmail.com'); copyBtn.textContent = 'Copied'; }
+    catch (e) { copyBtn.textContent = 'Select the address above'; }
+    setTimeout(() => copyBtn.textContent = 'Copy email', 2000);
+  });
+
+  // mark the dock icon for the section in view
+  const dockLinks = [...document.querySelectorAll('.dock a')];
+  const spy = new IntersectionObserver(hits => hits.forEach(h => {
+    if (!h.isIntersecting) return;
+    const tag = { stack: 'home', training: 'github' }[h.target.id] || h.target.id;
+    dockLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + tag));
+  }), { rootMargin: '-40% 0px -55% 0px' });
+  ['home', 'stack', 'projects', 'experience', 'github', 'training', 'contact'].forEach(id => spy.observe(document.getElementById(id)));
+}
+</script>
+</body>
+</html>
