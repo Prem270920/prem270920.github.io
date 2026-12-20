@@ -53,11 +53,9 @@ section.col{padding-top:80px}
 .who h1{font-size:clamp(36px,6vw,46px)}
 .who p{margin:2px 0 0;color:var(--mute)}
 .tagline{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;white-space:nowrap;margin-top:8px!important;font-size:clamp(13px,3.4vw,20px)}
-.tagline b{position:relative;color:var(--ink);font-weight:500;border:1px solid var(--blue);padding:1px 10px;transition:opacity .3s}
-.tagline b::before,.tagline b::after{content:"";position:absolute;width:5px;height:5px;background:var(--blue)}
-.tagline b::before{left:-3px;top:-3px}.tagline b::after{right:-3px;bottom:-3px}
+.tagline b{color:var(--ink);font-weight:500;transition:opacity .3s}
 .tagline em{font-style:normal;color:var(--ink);font-weight:500}
-@media(max-width:400px){.tagline{gap:6px}.tagline b{padding:1px 7px}}
+@media(max-width:400px){.tagline{gap:6px}}
 .avail{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
 .avail i{width:7px;height:7px;border-radius:50%;background:#22c55e}
 .intro{margin-top:34px}
