@@ -4,34 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prem Kumar, data engineer</title>
-<meta name="claude:search" content="A simple, classic personal portfolio for a data engineer. A banner of a stock market line drawn in moving dots, a dotted chip with running signals at the foot, and one calm centred column with italic serif headings, project cards with sketched covers, a work history, a GitHub contribution grid and a contact section, plus a floating icon dock with a light mode button. Also called a developer portfolio or resume site.">
+<meta name="claude:search" content="A classic personal portfolio for a data engineer. An animated banner shows records moving through a medallion data pipeline, a featured project card leads a grid of project cards that open a details panel, and the page has work history, a GitHub contribution grid, a contact section and a dotted chip at the foot. Dark by default with a light mode button in a floating icon dock. Also called a developer portfolio or resume site.">
 <meta name="description" content="Prem Kumar is a data engineer in Melbourne building pipelines, forecasting models and data products with Python, SQL, dbt, Airflow and GCP.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Classic and quiet: one column, italic serif for headings, Inter for reading, a single calm blue. */
-:root{color-scheme:dark;--bg:light-dark(#ffffff,#0b0b0c);--card:light-dark(#f6f6f7,#151517);--line:light-dark(#e6e6e9,#232326);--ink:light-dark(#111113,#f1f1f2);--mute:light-dark(#66666e,#8e8e96);--blue:light-dark(#15803d,#4ade80)}
+/* Fonts live in /fonts, so the page needs no outside font service. System fonts stand in until they load. */
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2")}
+/* Classic and quiet: one column, italic serif for headings, Inter for reading, one calm green accent. */
+:root{color-scheme:dark;--bg:light-dark(#ffffff,#0b0b0c);--card:light-dark(#f6f6f7,#151517);--line:light-dark(#e6e6e9,#232326);--ink:light-dark(#111113,#f1f1f2);--mute:light-dark(#66666e,#8e8e96);--accent:light-dark(#15803d,#4ade80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:32px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
-h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;line-height:1.1;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:110px}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;line-height:1.1;margin:0}
 h2{font-size:clamp(32px,4.6vw,40px)}
 p{margin:0 0 1em}
 a{color:inherit}
 .col{max-width:760px;margin:0 auto;padding:0 22px}
-section.col{padding-top:80px}
-:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:8px}
+section.col{padding-top:64px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font:500 15px Inter,sans-serif;cursor:pointer}
 .btn:hover{border-color:var(--mute)}
-.btn.main{background:#16a34a;border-color:#16a34a;color:#fff}
-.btn.main:hover{background:#15803d;border-color:#15803d}
-.ic{display:flex;flex-wrap:wrap;gap:2px;margin-left:-10px}
-.ic a{width:44px;height:44px;display:grid;place-items:center;border-radius:10px;color:var(--mute)}
-.ic a:hover{color:var(--ink)}
-.ic svg{width:21px;height:21px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.btn.main{background:#15803d;border-color:#15803d;color:#fff}
+.btn.main:hover{background:#166534;border-color:#166534}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.card:hover,.card:focus-within{transform:none}}
 </style>
 </head>
 <body>
@@ -53,27 +54,30 @@ section.col{padding-top:80px}
 .face img{width:100%;height:100%;object-fit:cover}
 .who h1{font-size:clamp(36px,6vw,46px)}
 .who p{margin:2px 0 0;color:var(--mute)}
+.loc{display:flex;align-items:center;gap:6px;font-size:15px;color:var(--mute);margin-top:6px!important}
+.loc svg{color:var(--accent);flex:none}
 .tagline{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;white-space:nowrap;margin-top:8px!important;font-size:clamp(13px,3.4vw,20px)}
 .tagline b{color:var(--ink);font-weight:500;display:inline-flex;align-items:center}
-.tagline b::after{content:"";width:2px;height:1.05em;margin-left:3px;background:var(--blue);animation:caret 1s steps(1) infinite}
+.tagline b::after{content:"";width:2px;height:1.05em;margin-left:3px;background:var(--accent);animation:caret 1s steps(1) infinite}
 @keyframes caret{50%{opacity:0}}
 .tagline em{font-style:normal;color:var(--ink);font-weight:500}
 @media(max-width:400px){.tagline{gap:6px}}
 .avail{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
 .avail i{width:7px;height:7px;border-radius:50%;background:#22c55e}
 .badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
-.avail.ai svg,.avail .tick2{color:var(--blue)}
+.avail.ai svg,.avail .tick2{color:var(--accent)}
 .intro{margin-top:34px}
 .intro p{color:var(--mute);font-size:16.5px;max-width:64ch}
 .intro b{color:var(--ink);font-weight:500}
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 12px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
+[hidden]{display:none!important}
 </style>
 <header class="col top" id="home">
   <div class="banner" aria-hidden="true"><canvas id="bannerArt"></canvas><span>A medallion pipeline, over the kind of dbt and Airflow code I write</span></div>
   <div class="idrow">
     <div class="who">
       <div class="face"><img src="images/prem.jpg" alt="Prem Kumar" width="96" height="96"></div>
-      <div><h1>Prem Kumar</h1><p class="tagline"><span>I'm a</span><b id="roleWord">Data Engineer</b><span>&amp;</span><em>Analytics Engineer</em></p></div>
+      <div><h1>Prem Kumar</h1><p class="loc"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Melbourne, VIC</p><p class="tagline"><span>I'm a</span><b id="roleWord">Data Engineer</b><span>&amp;</span><em>Analytics Engineer</em></p></div>
     </div>
     <div class="badges"><span class="avail ai"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2l2.1 6.4L20.5 10l-6.4 2.1L12 18.5l-2.1-6.4L3.5 10l6.4-1.6z"/><path d="M19 15l.9 2.6 2.6.9-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9z"/></svg>AI native</span><span class="avail"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tick2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Full working rights</span><span class="avail"><i></i>Open to work</span></div>
   </div>
@@ -83,7 +87,7 @@ section.col{padding-top:80px}
   </div>
   <div class="acts">
     <a class="btn main" href="#contact">Get in touch</a>
-    <a class="btn" href="PremKumar_Resume.pdf" target="_blank" rel="noopener">View resume</a>
+    <a class="btn" id="resumeBtn" href="resume/PremKumar_Resume.pdf" target="_blank" rel="noopener" hidden>View resume</a>
     <a class="btn" href="https://github.com/Prem270920" target="_blank" rel="noopener">GitHub</a>
     <a class="btn" href="https://www.linkedin.com/in/prem-kumar-s-de" target="_blank" rel="noopener">LinkedIn</a>
   </div>
@@ -94,7 +98,7 @@ section.col{padding-top:80px}
 .tgroup{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
 .tgroup h3{font:600 14px Inter,sans-serif;font-style:normal;padding-top:6px}
 .tgroup div{display:flex;flex-wrap:wrap;gap:8px}
-.tgroup.next span{border-color:color-mix(in srgb,var(--blue) 55%,transparent);color:var(--ink)}
+.tgroup.next span{border-color:color-mix(in srgb,var(--accent) 55%,transparent);color:var(--ink)}
 @media(max-width:560px){.tgroup{grid-template-columns:minmax(0,1fr);gap:8px}}
 .tools span{padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:14.5px;color:var(--mute)}
 </style>
@@ -104,27 +108,37 @@ section.col{padding-top:80px}
 </section>
 
 <style>
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 28px;margin-top:26px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
 .cover{display:block;aspect-ratio:16/10;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fbfbfc}
-.cover svg{transition:transform .4s}a.cover:hover svg{transform:scale(1.03)}
 .cover svg{width:100%;height:100%;display:block}
-.ptop{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
-.ptop h3{font-size:28px}
+.ptop{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.ptop h3{font-size:24px}
 .ptop a{width:44px;height:44px;display:grid;place-items:center;color:var(--mute)}
 .ptop a:hover{color:var(--ink)}
-.card p{color:var(--mute);font-size:15px;margin:6px 0 14px}
+.card p{color:var(--mute);font-size:14.5px;line-height:1.6;margin:6px 0 14px}
 .pfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .pfoot .used{font-size:13.5px;color:var(--mute)}
 .cover{position:relative}
 .cover img.swap,.pcover img.swap{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 button.cover{padding:0;width:100%;cursor:pointer;font:inherit}
-.peek{align-self:flex-start;margin-top:12px;background:none;border:0;padding:6px 0;min-height:36px;color:var(--ink);font:500 14.5px Inter,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
+.peek{align-self:flex-start;margin-top:8px;background:none;border:0;padding:0;min-height:44px;color:var(--ink);font:500 14.5px Inter,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
 .peek:hover{text-decoration-color:var(--ink)}
-.card{display:flex;flex-direction:column}.card .pfoot{margin-top:auto}
+.card{display:flex;flex-direction:column;padding:12px 12px 6px;border:1px solid var(--line);border-radius:16px;background:var(--bg);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.card:hover,.card:focus-within{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:0 10px 28px rgba(0,0,0,.18)}
+.cbody{display:flex;flex-direction:column;flex:1;padding:0 4px}
+.cbody .pfoot{margin-top:auto}
+.card.feat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:center;padding:14px}
+.card.feat .cbody{padding:4px 6px 4px 0}
+.card.feat .ptop{margin-top:4px}
+.card.feat .ptop h3{font-size:clamp(26px,3.4vw,32px)}
+.card.feat p{font-size:15px}
+.flag{font-size:13px!important;color:var(--accent)!important;font-weight:500;margin:0!important}
+.demo{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.demonote{font-size:13px!important;margin:10px 0 4px!important}
 dialog.panel{width:min(680px,calc(100% - 24px));max-height:calc(100% - 40px);padding:0;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink)}
 dialog.panel::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
 .pwrap{padding:22px 26px 28px;position:relative}
-.pclose{position:sticky;top:0;float:right;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer;z-index:2}
+.pclose{position:sticky;top:0;float:right;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer;z-index:2}
 .pcover{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin:8px 0 18px;clear:both}
 .pcover svg{width:100%;height:100%;display:block}
 .phead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -144,7 +158,7 @@ dialog.panel::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
 .state{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:500;padding:2px 10px;border-radius:999px;border:1px solid var(--line)}
 .state i{width:6px;height:6px;border-radius:50%}
 .state.ok i{background:#22c55e}.state.wip i{background:#f59e0b}
-@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}.card.feat{grid-template-columns:minmax(0,1fr);gap:4px}.card.feat .cbody{padding:0 4px}}
 </style>
 <section class="col" id="projects">
   <h2>Projects</h2>
@@ -158,8 +172,8 @@ dialog.panel::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
 .jtop span{color:var(--mute);font-size:14px}
 </style>
 <style>
-.wins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:26px 0 30px}
-.wins div{padding:16px 16px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.wins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0 24px}
+.wins div{display:flex;flex-direction:column;justify-content:space-between;min-height:104px;padding:16px 16px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .wins strong{display:block;font:italic clamp(25px,3vw,34px)/1.05 "Instrument Serif",Georgia,serif;font-weight:400;white-space:nowrap}
 .wins span{display:block;font-size:13px;color:var(--mute);margin-top:6px;line-height:1.4}
 .roles{border-top:1px solid var(--line)}
@@ -173,9 +187,9 @@ dialog.panel::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
 .rbody>p:not(.rorg){color:var(--mute);font-size:15px;margin:0}
 .rtags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .rtags span{font-size:12.5px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
-.awhead{margin-top:56px}
-.awards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
-.award{padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.awhead{margin-top:44px}
+.awards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.award{display:flex;flex-direction:column;padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
 .place{font:italic 56px/1 "Instrument Serif",Georgia,serif;margin-bottom:14px;display:flex;align-items:baseline;gap:8px}
 .place sup{font-size:24px;vertical-align:top;margin-left:-6px}
 .place small{font:500 13px Inter,sans-serif;font-style:normal;color:var(--mute)}
@@ -197,7 +211,7 @@ dialog.panel::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
       <div class="mono">TCS</div>
       <div class="rbody">
         <div class="rtop"><h3>Backend Developer</h3><time>Aug 2023 to Aug 2024</time></div>
-        <p class="rorg">Tata Consultancy Services, Delta Airlines project, Chennai</p>
+        <p class="rorg">Tata Consultancy Services, Delta Air Lines project, Chennai</p>
         <p>High availability Python and Django services for critical flight operations. Cut data retrieval latency by 15%.</p>
         <div class="rtags"><span>Python</span><span>Django</span><span>REST APIs</span></div>
       </div>
@@ -232,7 +246,7 @@ dialog.panel::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
     <article class="award">
       <div class="place">1<sup>st</sup><small>in track, 3rd overall</small></div>
       <h3>Forward: AI in Business Hackathon</h3>
-      <p class="rorg">Melbourne, Sep 2026</p>
+      <p class="rorg">Project: Pay Code Auditor. Melbourne, Sep 2026</p>
       <p>A payroll compliance auditor built in 48 hours. I owned the AI layer: ATO guidance retrieval, a two model LLM cascade and an agentic investigator.</p>
     </article>
   </div>
@@ -275,21 +289,23 @@ dialog.panel::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
 </section>
 
 <style>
-.quote{margin:80px 0 0;border:1px solid var(--line);border-radius:14px;padding:30px 32px}
+.quote{margin:56px 0 0;border:1px solid var(--line);border-radius:14px;padding:30px 32px}
 .quote blockquote{margin:0;font:italic clamp(20px,2.6vw,24px)/1.4 "Instrument Serif",serif;color:var(--mute);text-align:center}
 .quote cite{display:block;text-align:right;margin-top:12px;font-size:13.5px;color:var(--mute);font-style:normal}
-section.talk{text-align:center;padding-top:110px}
+section.talk{text-align:center;padding-top:72px}
 .talk small{font-size:13px;color:var(--mute)}
 .talk h2{font-size:clamp(56px,11vw,96px);margin:8px 0 14px}
 .talk p{color:var(--mute);max-width:44ch;margin:0 auto 24px}
 .mail{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
-.chip{display:block;width:100%;height:clamp(200px,30vw,280px);margin-top:56px}
-.end{margin-top:0;padding:20px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13.5px;color:var(--mute)}
-.end nav{display:flex;gap:16px}
+.chip{display:block;width:100%;height:clamp(180px,28vw,260px);margin-top:40px}
+.end{margin-top:0;padding:8px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13.5px;color:var(--mute)}
+.end nav{display:flex;gap:4px}
+.end nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 8px}
+.end{align-items:center}
 </style>
 <style>
 .gym{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start;margin-top:24px;padding:26px 28px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
-.gym .yrs{font:italic 56px/1 "Instrument Serif",Georgia,serif;color:var(--blue)}
+.gym .yrs{font:italic 56px/1 "Instrument Serif",Georgia,serif;color:var(--accent)}
 .gym .yrs small{display:block;font:500 13px Inter,sans-serif;font-style:normal;color:var(--mute);margin-top:6px}
 .gym p{color:var(--mute);margin:0 0 16px}
 .gym .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
@@ -317,7 +333,7 @@ section.talk{text-align:center;padding-top:110px}
 <section class="col talk" id="contact">
   <small>Have a role in mind?</small>
   <h2>Let's talk</h2>
-  <p>Graduate programs, junior roles and contract work are all welcome. Write to sathishpremkumar27@gmail.com and I will reply within a day.</p>
+  <p>Junior and mid level data engineering roles and contract work are all welcome. Write to sathishpremkumar27@gmail.com and I will reply within a day.</p>
   <div class="mail">
     <a class="btn main" href="mailto:sathishpremkumar27@gmail.com">Email me</a>
     <button class="btn" id="copyMail">Copy email</button>
@@ -325,7 +341,7 @@ section.talk{text-align:center;padding-top:110px}
   </div>
   <canvas class="chip" id="chipArt" aria-hidden="true"></canvas>
   <div class="end">
-    <span>© 2026 Prem Kumar</span>
+    <span>© <span id="yearNow">2026</span> Prem Kumar</span>
     <nav><a href="https://github.com/Prem270920" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/prem-kumar-s-de" target="_blank" rel="noopener">LinkedIn</a></nav>
   </div>
 </section>
@@ -365,11 +381,13 @@ section.talk{text-align:center;padding-top:110px}
   });
 
   const stackGroups = [
-    ['Languages', ['Python', 'SQL', 'JavaScript', 'R', 'Bash']],
-    ['Data engineering', ['BigQuery', 'Dataflow', 'Apache Kafka', 'Apache Airflow', 'dbt', 'DuckDB', 'PostgreSQL', 'SQLAlchemy']],
-    ['ML and AI', ['pandas', 'NumPy', 'scikit-learn', 'PyTorch', 'LightGBM', 'XGBoost', 'statsmodels', 'LLMs and RAG']],
-    ['Delivery', ['Docker', 'GitHub Actions', 'FastAPI', 'Django', 'React', 'Streamlit']],
-    ['Learning now', ['Databricks', 'Snowflake'], 'next']
+    ['Languages', ['Python', 'SQL', 'JavaScript', 'Bash']],
+    ['Data engineering', ['BigQuery', 'Dataflow', 'Cloud Storage', 'PySpark', 'Apache Kafka', 'Apache Airflow', 'dbt', 'DuckDB']],
+    ['Databases', ['PostgreSQL', 'MongoDB', 'SQLite', 'SQLAlchemy']],
+    ['ML and AI', ['pandas', 'NumPy', 'scikit learn', 'PyTorch', 'statsmodels', 'LLMs and RAG']],
+    ['Delivery', ['Docker', 'GitHub Actions', 'CI/CD', 'pytest', 'Git', 'FastAPI', 'Django', 'React', 'Streamlit']],
+    ['Analytics', ['Power BI']],
+    ['Learning now', ['Databricks', 'Snowflake', 'Terraform'], 'next']
   ];
   document.getElementById('tools').innerHTML = stackGroups.map(([head, items, tone]) =>
     `<div class="tgroup${tone ? ' ' + tone : ''}"><h3>${head}</h3><div>${items.map(t => `<span>${t}</span>`).join('')}</div></div>`).join('');
@@ -460,7 +478,17 @@ section.talk{text-align:center;padding-top:110px}
       cats: ['Data Engineering', 'Machine Learning', 'Web App'],
       about: 'A website that helps new investors browse stocks and funds grouped by risk and explained in plain English. The live site only reads a database that a nightly job rebuilds, so it stays up even when the data source is down.',
       points: ['Built a nightly GitHub Actions job that loads 56 assets, runs quality checks and 370+ tests, then redeploys.', 'Built a 6 stage batch pipeline as one atomic transaction, so failed runs roll back and never serve partial data.', 'Found the source silently revises about 13% of stored prices, then added a regression check for model results.', 'Clustered 56 assets into six risk groups with KMeans on volatility, Sharpe ratio, beta and dividend yield.', 'Added a RAG layer so an LLM answers questions with every claim traceable to a stored number.'],
-      shows: 'Reliable batch pipelines, automated testing, machine learning and full stack delivery.' },
+      shows: 'Reliable batch pipelines, automated testing, machine learning and full stack delivery.',
+      note: 'Free hosting, so the first load can take about 30 seconds.' },
+    { key: 'crypto', name: 'CryptoStream', full: 'CryptoStream: Quantitative Lambda Architecture', date: 'Feb 2026', card: 'A Lambda architecture that serves live crypto prices and historical batch data from one warehouse.',
+      used: 'Kafka, Airflow, dbt, DuckDB', state: 'ok', code: 'https://github.com/Prem270920/crypto-stream',
+      stack: 'Python, Kafka, Airflow, dbt, DuckDB, Docker, Streamlit',
+      cats: ['Data Engineering', 'Streaming', 'Batch Processing'],
+      about: 'CryptoStream combines a real time streaming layer and a daily batch layer in one system. Kafka streams live crypto prices, while Airflow runs daily extraction jobs. dbt and DuckDB turn raw API payloads into clean, queryable tables, and a Streamlit dashboard shows both live and historical views.',
+      points: ['Built a Lambda architecture with Docker and Kafka, serving live prices and historical batches from one warehouse.', 'Orchestrated daily extraction with Airflow.', 'Used dbt and DuckDB to model raw API payloads into queryable tables.', 'Built a Streamlit dashboard for live and historical price views.'],
+      shows: 'Streaming pipelines, batch orchestration, data modelling with dbt, containerised services with Docker.',
+      diagram: 'images/cryptostream-architecture.png', shots: ['images/cryptostream-dashboard.png'],
+      note: 'Runs locally with Docker. See the README for setup.' },
     { key: 'omm', name: 'Options Market Maker', card: 'A simulation of selling options and staying safe with delta hedging, tested in a calm market and a crash.',
       used: 'Python, NumPy, SciPy', state: 'ok', code: 'https://github.com/Prem270920/option-market-maker',
       cats: ['Quantitative Finance', 'Simulation'],
@@ -472,16 +500,7 @@ section.talk{text-align:center;padding-top:110px}
       cats: ['AI', 'Visualisation'],
       about: 'Dense research papers slow down learning. PaperFlow reads a paper and draws the whole thing as one flow map, so the method and results are clear at a glance.',
       points: ['Upload a research paper.', 'Get a flow map of its problem, method, data and results.', 'Follow each step and how it links to the next.'],
-      shows: 'Applied LLMs, document understanding and visual design.', note: 'In progress. Code is coming to GitHub.' },
-    { key: 'crypto', name: 'CryptoStream', full: 'CryptoStream: Quantitative Lambda Architecture', date: 'Feb 2026', card: 'A Lambda architecture that serves live crypto prices and historical batch data from one warehouse.',
-      used: 'Kafka, Airflow, dbt, DuckDB', state: 'ok', code: 'https://github.com/Prem270920/crypto-stream',
-      stack: 'Python, Kafka, Airflow, dbt, DuckDB, Docker, Streamlit',
-      cats: ['Data Engineering', 'Streaming', 'Batch Processing'],
-      about: 'CryptoStream combines a real time streaming layer and a daily batch layer in one system. Kafka streams live crypto prices, while Airflow runs daily extraction jobs. dbt and DuckDB turn raw API payloads into clean, queryable tables, and a Streamlit dashboard shows both live and historical views.',
-      points: ['Built a Lambda architecture with Docker and Kafka, serving live prices and historical batches from one warehouse.', 'Orchestrated daily extraction with Airflow.', 'Used dbt and DuckDB to model raw API payloads into queryable tables.', 'Built a Streamlit dashboard for live and historical price views.'],
-      shows: 'Streaming pipelines, batch orchestration, data modelling with dbt, containerised services with Docker.',
-      diagram: 'images/cryptostream-architecture.png', shots: ['images/cryptostream-dashboard.png'],
-      note: 'Runs locally with Docker. See the README for setup.' }
+      shows: 'Applied LLMs, document understanding and visual design.', note: 'In progress. Code is coming to GitHub.' }
   ];
   const coverOf = pj => {
     // a real image saved in /images replaces the drawn cover; if the file is missing, the drawing stays
@@ -489,13 +508,22 @@ section.talk{text-align:center;padding-top:110px}
     return `<svg viewBox="0 0 400 250" role="img" aria-label="${pj.name} cover">${coverArt[pj.key]}</svg>${photo}`;
   };
   const badge = pj => `<span class="state ${pj.state}"><i></i>${pj.state === 'ok' ? 'Working' : 'Building'}</span>`;
-  document.getElementById('projGrid').innerHTML = shelf.map((pj, k) => `<article class="card">
+  // the first project gets a wide card with its live demo; the rest share a grid below
+  const cardFor = (pj, k) => {
+    const lead = k === 0;
+    const demoBits = lead && pj.demo ? `<div class="demo"><a class="btn main" href="${pj.demo}" target="_blank" rel="noopener">Open live demo</a><button class="btn" type="button" data-open="${k}">View details</button></div><p class="demonote">${pj.note}</p>` : `<button class="peek" type="button" data-open="${k}">View details</button>`;
+    return `<article class="card${lead ? ' feat' : ''}">
       <button class="cover" type="button" data-open="${k}" aria-label="Show details for ${pj.name}">${coverOf(pj)}</button>
-      <div class="ptop"><h3>${pj.name}</h3></div>
-      <p>${pj.card}</p>
-      <div class="pfoot"><span class="used">${pj.used}</span>${badge(pj)}</div>
-      <button class="peek" type="button" data-open="${k}">View details</button>
-    </article>`).join('');
+      <div class="cbody">
+        ${lead ? '<p class="flag">Featured project</p>' : ''}
+        <div class="ptop"><h3>${pj.name}</h3></div>
+        <p>${pj.card}</p>
+        <div class="pfoot"><span class="used">${pj.used}</span>${badge(pj)}</div>
+        ${demoBits}
+      </div>
+    </article>`;
+  };
+  document.getElementById('projGrid').innerHTML = shelf.map(cardFor).join('');
 
   const panel = document.getElementById('projPanel');
   const panelBody = document.getElementById('panelBody');
@@ -528,10 +556,13 @@ section.talk{text-align:center;padding-top:110px}
     const weeks = Math.ceil((days.length + lead) / 7);
     heat.style.setProperty('--wk', weeks);
     let out = '<span></span>', seen = -1;
+    const starts = [];
     for (let w = 0; w < weeks; w++) {
       const m = new Date(days[Math.max(0, w * 7 - lead)].date + 'T00:00').getMonth();
-      if (m !== seen) { out += `<span class="mo" style="grid-column:${w + 2}">${months[m]}</span>`; seen = m; }
+      if (m !== seen) { starts.push([w, m]); seen = m; }
     }
+    // skip a month label when the next month starts too soon to fit it
+    starts.forEach(([w, m], i) => { const next = starts[i + 1]; if (!next || next[0] - w >= 3) out += `<span class="mo" style="grid-column:${w + 2}">${months[m]}</span>`; });
     ['', 'Mon', '', 'Wed', '', 'Fri', ''].forEach((d, r) => out += `<span class="dw" style="grid-row:${r + 2}">${d}</span>`);
     days.forEach((d, n) => {
       const slot = n + lead;
@@ -539,11 +570,6 @@ section.talk{text-align:center;padding-top:110px}
     });
     heat.innerHTML = out;
     heat.parentElement.scrollLeft = heat.parentElement.scrollWidth;
-  };
-  const blankYear = () => {
-    const list = [], now = new Date();
-    for (let k = 364; k >= 0; k--) { const d = new Date(now); d.setDate(d.getDate() - k); list.push({ date: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, count: 0, level: 0 }); }
-    return list;
   };
   fetch('https://github-contributions-api.jogruber.de/v4/Prem270920?y=last')
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -560,9 +586,19 @@ section.talk{text-align:center;padding-top:110px}
       paintHeat(days, true);
     })
     .catch(() => {
-      document.getElementById('heatNote').textContent = 'Live counts show once the site is online';
-      paintHeat(blankYear(), false);
+      // no data, no empty grid: drop the section and its dock button
+      document.getElementById('github').hidden = true;
+      const dockLink = document.querySelector('.dock a[href="#github"]');
+      if (dockLink) dockLink.hidden = true;
     });
+
+  // show the resume button only if the PDF is really on the server
+  const resumeBtn = document.getElementById('resumeBtn');
+  fetch(resumeBtn.getAttribute('href'), { method: 'HEAD' })
+    .then(r => { if (r.ok) resumeBtn.hidden = false; })
+    .catch(() => {});
+
+  document.getElementById('yearNow').textContent = new Date().getFullYear();
 
   const stillMode = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
